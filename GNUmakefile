@@ -62,7 +62,6 @@ ARTICLE_DEPS =								\
 		xslt/download.xslt					\
 		xslt/security.xslt					\
 		xslt/versions.xslt					\
-		xslt/projects.xslt					\
 
 NEWS_DEPS =								\
 		$(COMMON_DEPS)						\

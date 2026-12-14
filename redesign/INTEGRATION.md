@@ -54,7 +54,6 @@ How often things change, from one year of history: news 34 times, versions 18, b
      With `xml/index.xml` it prints the latest 6 events as `<li>` items.
      With `xml/banner.xml` it prints the banner text, links included.
    - `sed` fills the markers. An empty banner removes the whole `<aside>`.
-   - `xml/homepage.xml` is no longer used by the build. Remove it in step 7.
 5. Done: `GNUmakefile` copies `js/*.js` to `libxslt/js/` (`js` target, part of `all`) and gzips it.
    Local dev: `docker-compose.yml` also syncs `js/`, `home/`, and `img/`, and `tools/entrypoint.sh`
    rebuilds when `home/` changes.
@@ -67,7 +66,12 @@ How often things change, from one year of history: news 34 times, versions 18, b
    - Four blog posts from the prototype were added to `xml/index.xml`.
    - The homepage shows the latest 8 events (`COUNT` in `xsls/home.xsls`).
    - Not done: the prototype folded long CVE lists into `<details>`. News items show their full text.
-7. Keep `xml/homepage.xml` until the new page is live, then remove it and its rule.
+7. Done: the old homepage is removed.
+   - `xml/homepage.xml`, and `xsls/projects.xsls` with `xslt/projects.xslt` (the `<topnews>` and `<projects>` templates).
+   - Their entries in `dtd/content.dtd`, `xsls/article.xsls` (and `xslt/article.xslt`), and `GNUmakefile`.
+   - `img/njs_icon.png`, `img/ingress_icon.png`, `img/gateway_fabric_icon.png`. Only the old homepage used them.
+   - Kept: `img/nginx_logo.svg` and `img/nginx_logo_dark.svg`. Inner pages use them.
+   - A clean build gives the same 325 files, byte for byte, as before the removal.
 8. Check a staging preview. Every push builds one.
 
 No new tools are needed. `make`, `sed`, and `xsltproc` are already required.

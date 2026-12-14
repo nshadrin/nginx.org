@@ -4,7 +4,7 @@
   -->
 
 <!ELEMENT  section      (para | list | book | download | security | note |
-                         programlisting | table | section | topnews | projects)* >
+                         programlisting | table | section)* >
 <!ATTLIST  section
            id           ID #IMPLIED
            name         CDATA #IMPLIED
@@ -119,19 +119,6 @@
            translator   CDATA #IMPLIED
            year         CDATA #IMPLIED
 >
-
-<!ELEMENT  projects     (project+) >
-
-<!ELEMENT  project         EMPTY >
-<!ATTLIST  project
-           title        CDATA #REQUIRED
-           docs         CDATA #REQUIRED
-           repo         CDATA #REQUIRED
-           logo         CDATA #REQUIRED
-           description  CDATA #REQUIRED
->
-
-<!ELEMENT  topnews      EMPTY >
 
 <!ELEMENT  download     EMPTY >
 <!ATTLIST  download

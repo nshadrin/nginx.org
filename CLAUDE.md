@@ -16,7 +16,6 @@ but the build does not use them yet. The live site is unchanged.
 | Path | What it is |
 |---|---|
 | `xml/` | Page content. 378 XML files, mostly docs. English and Russian are built (`LANGS = en ru`). |
-| `xml/homepage.xml` | The old homepage. No longer built. To be removed (step 7). |
 | `xml/versions.xml` | Release list. Drives the download page and release signing. |
 | `xml/index.xml` | News. Drives `news.html`, the year archives, RSS, and the homepage news (with blog posts). |
 | `xml/banner.xml`, `xml/menu.xml` | Banner text and the side menu, shared by every page. |
