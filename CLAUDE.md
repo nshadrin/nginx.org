@@ -10,6 +10,7 @@ The other pages are unchanged.
 - Build only the homepage: `make homepage`. It writes `libxslt/index.html` from `home/index.html`.
 - Run the site locally: `docker compose up --build --watch`, then open http://localhost:8001/.
   Do not leave a `gzip/` folder behind: the dev image would serve it instead of `libxslt/`.
+- `HOMEPAGE.md`: the guide for other devs. Keep it in step when the homepage build or update steps change.
 - Next task: check a staging preview (see "Open items").
 
 ## How the site works
