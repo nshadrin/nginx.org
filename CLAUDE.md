@@ -56,10 +56,17 @@ Repo rules, from README.md:
 | `css/home.css` | All styles, about 710 lines. Sections are marked with comments. |
 | `js/home.js` | Theme switch, tabs, copy buttons. About 90 lines. |
 | `img/hexagons.svg` | Faint hexagon background for the hero. Holds its own light and dark colors. |
-| `img/logo.png` | Header logo. The 2014–2024 site logo (`binary/nginx.png`), restored from repo history (commit `dcf1feb8`). |
+| `img/logo.svg` | Header logo, from the prototype (`redesign/nginx_logo.svg` in commit `d78f8161`). See "Logo license" below. |
 | `xsls/home.xsls` | Prints the news items and the banner text for the page. |
 
 `img/nginx_logo.svg` and `img/nginx_logo_dark.svg` are a different logo, used by the inner pages. Keep both.
+
+Logo license, checked on 2026-12-14 at https://commons.wikimedia.org/wiki/File:Nginx_logo.svg:
+
+- `img/logo.svg` is the same file as the current version on Commons (uploaded 2017-03-11, SHA-1 `a0faa1759255a66bc425eec81a71633058f1dc83`, 1520 bytes).
+- Commons marks it `{{PD-ineligible}}`: public domain, because it is too simple for copyright. No attribution is required.
+- Commons gives the author as Igor Sysoev and the source as https://nginx.org/.
+- Public domain is about copyright only. "nginx" is still a trademark. This is the project's own site, so that is fine here.
 
 Page order: announcement bar, header, hero with install tabs, config examples,
 feature links, download table, news, other projects, footer.
