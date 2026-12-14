@@ -1,0 +1,38 @@
+<!--
+  Copyright (C) Nginx, Inc.
+  -->
+
+<!--
+  -- HTML pieces for home/index.html, which is plain HTML, not XML.
+  -- With xml/index.xml: the latest news as <li> items for @NEWS@.
+  -- With xml/banner.xml: the banner text for @BANNER@.
+  -->
+
+X:stylesheet {
+
+X:output method="html" indent="no" encoding="utf-8";
+
+X:strip-space elements = "*";
+
+X:param ORIGIN;
+X:param COUNT = "6";
+
+X:var LINK = "'/index.html'";
+
+X:include href = "dirname.xslt";
+X:include href = "link.xslt";
+X:include href = "content.xslt";
+
+
+X:template = "/news" { !! "event[position() &lt;= $COUNT]"; }
+
+X:template = "event" {
+    <li>
+    <time datetime="{@date}"> !{@date} </time>
+    <div> !! "para"; </div>
+    </li>
+}
+
+X:template = "/banner" { !!; }
+
+}

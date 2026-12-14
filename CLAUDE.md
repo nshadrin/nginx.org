@@ -5,8 +5,8 @@ but the build does not use them yet. The live site is unchanged.
 
 ## Start here
 
-- Preview the new page: its asset paths are relative to the site root, where the build will put it.
-  Until the build rule exists, copy `home/index.html` to the repo root and open it there.
+- Build the new homepage: `make homepage`. It writes `libxslt/index.html` from `home/index.html`.
+  Preview it with Docker (below). `js/` is not served there until step 5 of `redesign/INTEGRATION.md`.
 - Build the existing site: `make`. Output goes to `libxslt/`. README.md lists the tools.
 - Run the existing site locally: `docker compose up --build --watch`, then open http://localhost:8001/.
 - Next task: wire the prototype into the build. The plan is in `redesign/INTEGRATION.md`.
@@ -16,7 +16,7 @@ but the build does not use them yet. The live site is unchanged.
 | Path | What it is |
 |---|---|
 | `xml/` | Page content. 378 XML files, mostly docs. English and Russian are built (`LANGS = en ru`). |
-| `xml/homepage.xml` | The current homepage. Small. Uses `<topnews/>` and `<projects>`. |
+| `xml/homepage.xml` | The old homepage. No longer built. To be removed (step 7). |
 | `xml/versions.xml` | Release list. Drives the download page and release signing. |
 | `xml/index.xml` | News. Drives `news.html`, the year archives, RSS, and the homepage top news. |
 | `xml/banner.xml`, `xml/menu.xml` | Banner text and the side menu, shared by every page. |
@@ -95,8 +95,9 @@ These came from review of the prototype. Keep them unless told otherwise.
 
 `home/index.html` holds markers instead of release data:
 `@MAINLINE@`, `@STABLE@`, `@STABLE_BRANCH@`, `@BANNER@`, `@NEWS@`.
-The build rule that fills them is not written yet (step 4 of `redesign/INTEGRATION.md`).
-Until then, a preview shows the markers as they are.
+The `$(OUT)/index.html` rule in `GNUmakefile` fills them:
+versions from `xml/versions.xml`, news and banner from `xml/index.xml` and `xml/banner.xml`
+through `xsls/home.xsls`. An empty banner removes the announcement block.
 
 - Write a marker only where data goes. Never in a comment: the build fills every copy.
 - Blog posts and `Security` tags are not in `xml/index.xml` yet (step 6).

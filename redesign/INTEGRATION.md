@@ -47,15 +47,14 @@ How often things change, from one year of history: news 34 times, versions 18, b
    - Each marker appears only where data goes, not in comments, so a plain `sed` is safe.
    - The hand-written news items and banner text were removed. For the target markup
      (`<li>`, `<time>`, tags, `<details>` for CVE lists), see `home/index.html` at commit `6be50192`.
-4. In `GNUmakefile`, replace the `$(OUT)/index.html` rule:
-   - Versions: `xsltproc --stringparam VERSION mainline xslt/version.xslt xml/versions.xml` prints mainline.
-     Use `VERSION stable` for stable. The parameter is needed: its default, `development`,
-     matches no tag in `xml/versions.xml`, so the `dev` target as written prints nothing.
-   - Stable branch: strip the last part of the stable version, or read `changes` from the stable `<download>`.
-   - News: a short new template that prints the latest events from `xml/index.xml` as list items.
-   - Banner: the text of `xml/banner.xml`, with `<link url>` turned into `<a href>`.
-     If the banner is empty, drop the whole `<aside>`.
-   - Fill the markers with `sed`.
+4. Done: the `$(OUT)/index.html` rule in `GNUmakefile` builds the page from `home/index.html`.
+   - Versions: `xslt/version.xslt` with `VERSION mainline` and `VERSION stable`.
+     `@STABLE_BRANCH@` is the stable version without its last part.
+   - News and banner: the new template `xsls/home.xsls` (generated: `xslt/home.xslt`).
+     With `xml/index.xml` it prints the latest 6 events as `<li>` items.
+     With `xml/banner.xml` it prints the banner text, links included.
+   - `sed` fills the markers. An empty banner removes the whole `<aside>`.
+   - `xml/homepage.xml` is no longer used by the build. Remove it in step 7.
 5. Add the JS copy rule and the gzip line.
 6. Decide how blog posts and the `Security` tag get into the news list.
    Simplest: add optional `tag` and `url` attributes to `<event>` in `dtd/news.dtd`.

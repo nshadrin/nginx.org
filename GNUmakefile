@@ -139,11 +139,43 @@ $(foreach lang, $(LANGS), $(OUT)/$(lang)/docs/dirindex.html): $(DIRIND_DEPS)
 
 $(foreach lang, $(LANGS), $(OUT)/$(lang)/docs/varindex.html): $(VARIND_DEPS)
 
+# The homepage is plain HTML with markers, filled in from the XML files.
+# An empty banner removes the announcement block.
 $(OUT)/index.html:							\
-		xml/homepage.xml					\
+		home/index.html						\
+		xml/versions.xml					\
 		xml/index.xml						\
-		$(ARTICLE_DEPS)
-	$(call XSLT, xslt/article.xslt, $<, $@)
+		xml/banner.xml						\
+		dtd/news.dtd						\
+		xslt/version.xslt					\
+		xslt/home.xslt						\
+		xslt/dirname.xslt					\
+		xslt/link.xslt						\
+		xslt/content.xslt
+	xmllint --noout --valid xml/index.xml
+	mkdir -p $(OUT)
+	xsltproc xslt/home.xslt xml/index.xml > $@.news
+	xsltproc xslt/home.xslt xml/banner.xml > $@.banner
+	M=`xsltproc --stringparam VERSION mainline			\
+		xslt/version.xslt xml/versions.xml`;			\
+	S=`xsltproc --stringparam VERSION stable			\
+		xslt/version.xslt xml/versions.xml`;			\
+	test -n "$$M" && test -n "$$S" &&				\
+	if grep -q '[^[:space:]]' $@.banner; then			\
+		B='/@BANNER@/{r $@.banner';				\
+	else								\
+		B='/<aside class="notice"/,/<\/aside>/{d';		\
+	fi &&								\
+	sed -e "s/@MAINLINE@/$$M/g"					\
+		-e "s/@STABLE_BRANCH@/$${S%.*}/g"			\
+		-e "s/@STABLE@/$$S/g"					\
+		-e "$$B"						\
+		-e 'd;}'						\
+		-e '/@NEWS@/{r $@.news'					\
+		-e 'd;}'						\
+		home/index.html > $@.tmp
+	rm -f $@.news $@.banner
+	mv $@.tmp $@
 
 $(OUT)/index.rss:							\
 		xml/index.xml						\
