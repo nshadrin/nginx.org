@@ -17,8 +17,8 @@ This is option 2 below.
 - CSS: put it in `css/`. The `css` make target copies `css/*.css` to `libxslt/css/`.
 - SVG: put it in `img/`. `img/*.svg` is already in the gzip list.
 - JS: there is no rule for it. Add a folder, a copy rule, and a line in the `do_gzip` list.
-- Logo: the repo already has `img/nginx_logo.svg` and `img/nginx_logo_dark.svg`.
-  `redesign/nginx_logo.svg` has the same name but is a different file. Do not overwrite. Pick one.
+- Logo: resolved. The page uses `img/logo.png`, the old site logo restored from repo history.
+  The existing `img/nginx_logo.svg` and `img/nginx_logo_dark.svg` are not touched.
 - Local dev: `docker-compose.yml` watches `xml/`, `xsls/`, and `css/` only. Add any new folder.
 - Theme: the switch works on the homepage only. Inner pages follow the system theme.
 

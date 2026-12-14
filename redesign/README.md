@@ -9,7 +9,7 @@ It is a prototype. The site build does not use it yet.
 
 - `index.html`, `style.css`, `script.js`: the page.
 - `hexagons.svg`: hero background.
-- `nginx_logo.svg`: header logo, from Wikimedia Commons (`File:Nginx_logo.svg`).
+- Header logo: `../img/logo.png`, the old site logo from repo history.
 
 ## How this was imported
 

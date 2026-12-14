@@ -52,7 +52,7 @@ Repo rules, from README.md:
 | `style.css` | All styles, about 710 lines. Sections are marked with comments. |
 | `script.js` | Theme switch, tabs, copy buttons. About 90 lines. |
 | `hexagons.svg` | Faint hexagon background for the hero. Holds its own light and dark colors. |
-| `nginx_logo.svg` | Header logo. From Wikimedia Commons, `File:Nginx_logo.svg`. License not checked. |
+| `../img/logo.png` | Header logo. The 2014–2024 site logo (`binary/nginx.png`), restored from repo history (commit `dcf1feb8`). |
 | `INTEGRATION.md` | Options and steps for adding the page to the build. |
 | `README.md` | What this folder is and how it was imported. |
 
