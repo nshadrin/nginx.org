@@ -13,13 +13,10 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Announcement. Delete this block when there is nothing to announce. -->
+<!-- Announcement. The build fills in the text from xml/banner.xml. -->
 <aside class="notice" aria-label="Announcement">
   <p class="wrap">
-    <strong>Security release.</strong>
-    nginx 1.31.10 and 1.30.8 fix a vulnerability when using ssl_early_data.
-    <a href="#download">Download</a>
-    <a href="en/security_advisories.html">Read the advisories</a>
+    @BANNER@
   </p>
 </aside>
 
@@ -133,9 +130,9 @@ brew services start nginx</code></pre>
 
         <div class="tab-panel" id="install-source">
           <button class="copy" type="button" hidden>Copy</button>
-<pre><code>curl -O https://nginx.org/download/nginx-1.31.10.tar.gz
-tar -xzf nginx-1.31.10.tar.gz
-cd nginx-1.31.10
+<pre><code>curl -O https://nginx.org/download/nginx-@MAINLINE@.tar.gz
+tar -xzf nginx-@MAINLINE@.tar.gz
+cd nginx-@MAINLINE@
 ./configure
 make
 sudo make install</code></pre>
@@ -167,7 +164,7 @@ sudo make install</code></pre>
         <a class="button" href="en/docs/beginners_guide.html">Beginner’s Guide</a>
       </p>
       <p class="small">
-        Latest: <a href="#download">1.31.10 mainline</a> and <a href="#download">1.30.8 stable</a>.
+        Latest: <a href="#download">@MAINLINE@ mainline</a> and <a href="#download">@STABLE@ stable</a>.
       </p>
     </div>
   </section>
@@ -392,28 +389,28 @@ server {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">1.31.10 mainline</th>
+              <th scope="row">@MAINLINE@ mainline</th>
               <td>
-                <a href="https://nginx.org/download/nginx-1.31.10.tar.gz">nginx-1.31.10.tar.gz</a>
-                <a class="pgp" href="https://nginx.org/download/nginx-1.31.10.tar.gz.asc">pgp</a>
+                <a href="https://nginx.org/download/nginx-@MAINLINE@.tar.gz">nginx-@MAINLINE@.tar.gz</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-@MAINLINE@.tar.gz.asc">pgp</a>
               </td>
               <td>
-                <a href="https://nginx.org/download/nginx-1.31.10.zip">nginx-1.31.10.zip</a>
-                <a class="pgp" href="https://nginx.org/download/nginx-1.31.10.zip.asc">pgp</a>
+                <a href="https://nginx.org/download/nginx-@MAINLINE@.zip">nginx-@MAINLINE@.zip</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-@MAINLINE@.zip.asc">pgp</a>
               </td>
               <td><a href="en/CHANGES">CHANGES</a></td>
             </tr>
             <tr>
-              <th scope="row">1.30.8 stable</th>
+              <th scope="row">@STABLE@ stable</th>
               <td>
-                <a href="https://nginx.org/download/nginx-1.30.8.tar.gz">nginx-1.30.8.tar.gz</a>
-                <a class="pgp" href="https://nginx.org/download/nginx-1.30.8.tar.gz.asc">pgp</a>
+                <a href="https://nginx.org/download/nginx-@STABLE@.tar.gz">nginx-@STABLE@.tar.gz</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-@STABLE@.tar.gz.asc">pgp</a>
               </td>
               <td>
-                <a href="https://nginx.org/download/nginx-1.30.8.zip">nginx-1.30.8.zip</a>
-                <a class="pgp" href="https://nginx.org/download/nginx-1.30.8.zip.asc">pgp</a>
+                <a href="https://nginx.org/download/nginx-@STABLE@.zip">nginx-@STABLE@.zip</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-@STABLE@.zip.asc">pgp</a>
               </td>
-              <td><a href="en/CHANGES-1.30">CHANGES-1.30</a></td>
+              <td><a href="en/CHANGES-@STABLE_BRANCH@">CHANGES-@STABLE_BRANCH@</a></td>
             </tr>
           </tbody>
         </table>
@@ -427,125 +424,13 @@ server {
     </div>
   </section>
 
-  <!-- News: releases from nginx.org/news.html, mixed with posts from blog.nginx.org -->
+  <!-- News. The build fills in the latest items from xml/index.xml. -->
   <section class="section" id="news">
     <div class="wrap">
       <h2>Latest news</h2>
 
       <ul class="news">
-        <li>
-          <time datetime="2026-12-01">2026-12-01</time>
-          <div>
-            <p>
-              <span class="tag tag-blog">Blog</span>
-              <a href="https://blog.nginx.org/blog/kubernetes-security-the-importance-of-actively-maintained-projects">Kubernetes security: The importance of actively maintained projects</a>
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-11-30">2026-11-30</time>
-          <div>
-            <p>
-              <span class="tag tag-blog">Blog</span>
-              <a href="https://blog.nginx.org/blog/get-nginx-security-fixes-the-day-they-ship-a-one-line-installer-for-nginx-open-source">Get NGINX security fixes the day they ship: A one-line installer for NGINX Open Source</a>
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-11-27">2026-11-27</time>
-          <div>
-            <p>
-              <span class="tag tag-blog">Blog</span>
-              <a href="https://blog.nginx.org/blog/moving-off-ingress-nginx-without-rewriting-your-ingress-resources">Moving off Ingress-NGINX without rewriting your Ingress resources</a>
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-11-23">2026-11-23</time>
-          <div>
-            <p>
-              <span class="tag">Security</span>
-              <a href="en/download.html">nginx 1.30.8</a> stable and
-              <a href="en/download.html">nginx 1.31.10</a> mainline are out.
-              They fix <a href="en/security_advisories.html">excessive CPU usage</a> when using ssl_early_data (CVE-2026-132779).
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-11-20">2026-11-20</time>
-          <div>
-            <p>
-              <span class="tag tag-blog">Blog</span>
-              <a href="https://blog.nginx.org/blog/nginx-gateway-fabric-2-9-api-key-authentication-availability-on-nutanix-kubernetes-platform-and-snippets-for-tcp-and-udp-traffic">NGINX Gateway Fabric 2.9</a>
-              adds API key authentication.
-              <a href="https://blog.nginx.org/blog/nginx-ingress-controller-5-8-connection-limits-auth-response-headers-and-offline-helm-installs">NGINX Ingress Controller 5.8</a>
-              adds connection limits per client.
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-11-18">2026-11-18</time>
-          <div>
-            <p>
-              <span class="tag">Security</span>
-              <a href="en/download.html">nginx 1.30.7</a> stable and
-              <a href="en/download.html">nginx 1.31.9</a> mainline are out.
-              <a href="https://blog.nginx.org/blog/nginx-1-31-9-stricter-header-parsing-flood-detection-for-chunked-request-bodies-and-protocol-fixes-for-http-2-and-http-3">What is new in 1.31.9</a>
-            </p>
-            <details>
-              <summary>10 vulnerabilities fixed</summary>
-              <ul>
-                <li>Use-after-free in resolver (CVE-2026-123634)</li>
-                <li>Memory corruption in HTTP/2 flow control (CVE-2026-123007)</li>
-                <li>Use-after-free in HTTP/3 (CVE-2026-121810)</li>
-                <li>Use-after-free in HTTP/2 (CVE-2026-123633)</li>
-                <li>Infinite loop while reading client request body over TLS 1.3 (CVE-2026-118899)</li>
-                <li>Use-after-free in mail proxy module (CVE-2026-113425)</li>
-                <li>NULL pointer dereference when using PROXY protocol version 2 (CVE-2026-120993)</li>
-                <li>Buffer overflow when using alias with try_files (CVE-2026-125283)</li>
-                <li>SNI bypass in client certificate validation in stream module (CVE-2026-120967)</li>
-                <li>Insufficient validation in stream ssl_preread module (CVE-2026-123640)</li>
-              </ul>
-              <p><a href="en/security_advisories.html">Security advisories</a></p>
-            </details>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-10-21">2026-10-21</time>
-          <div>
-            <p>
-              <a href="en/download.html">nginx 1.31.8</a> mainline is out.
-              <a href="https://blog.nginx.org/blog/nginx-1-31-8-working-directory-validation-portability-improvements-and-quieter-kernel-tls-logs">What is new in 1.31.8</a>
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-10-14">2026-10-14</time>
-          <div>
-            <p>
-              <span class="tag">Security</span>
-              <a href="en/download.html">nginx 1.30.6</a> stable,
-              <a href="en/download.html">nginx 1.31.7</a> mainline, and
-              <a href="en/docs/njs/changes.html#njs1.0.2">njs 1.0.2</a> are out.
-            </p>
-            <details>
-              <summary>7 vulnerabilities fixed</summary>
-              <ul>
-                <li>Buffer overflow when using alias with rewrite (CVE-2026-15176)</li>
-                <li>Buffer overflow when evaluating string expressions with variables (CVE-2026-93479)</li>
-                <li>Request body injection in HTTP/3 (CVE-2026-95101)</li>
-                <li>Session forgery when using TLS session ticket key rotation (CVE-2026-97629)</li>
-                <li>Use-after-free when using ngx_http_ssi_module with AIO (CVE-2026-97205)</li>
-                <li>njs: memory exhaustion when parsing malformed XML (CVE-2026-101025)</li>
-                <li>njs: inconsistent XML attribute values affecting signed XML validation (CVE-2026-101019)</li>
-              </ul>
-              <p class="link-row">
-                <a href="en/security_advisories.html">Security advisories</a>
-                <a href="en/docs/njs/security.html#advisories">njs security advisories</a>
-              </p>
-            </details>
-          </div>
-        </li>
+        @NEWS@
       </ul>
 
       <p class="link-row">

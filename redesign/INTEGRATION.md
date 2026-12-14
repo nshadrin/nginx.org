@@ -39,12 +39,22 @@ How often things change, from one year of history: news 34 times, versions 18, b
 1. Done: the page is in the build tree as `home/index.html`, `css/home.css`, `js/home.js`, `img/hexagons.svg`.
    Its own asset paths are relative to the site root.
 2. Done: asset paths and 99 nginx.org links are relative. The 8 `/download/` links stay absolute.
-3. Put markers in the HTML where data goes: `@MAINLINE@`, `@STABLE@`, `@NEWS@`, `@BANNER@`.
+3. Done: markers in `home/index.html` show where data goes.
+   - `@MAINLINE@` (11 places) and `@STABLE@` (8): the Source tab, the hero line, the download table.
+   - `@STABLE_BRANCH@` (2): the stable CHANGES link, for example `1.30`. It is `@STABLE@` without its last part.
+   - `@BANNER@`: the text inside the announcement `<aside>`.
+   - `@NEWS@`: the `<li>` items inside `<ul class="news">`.
+   - Each marker appears only where data goes, not in comments, so a plain `sed` is safe.
+   - The hand-written news items and banner text were removed. For the target markup
+     (`<li>`, `<time>`, tags, `<details>` for CVE lists), see `home/index.html` at commit `6be50192`.
 4. In `GNUmakefile`, replace the `$(OUT)/index.html` rule:
-   - Versions: `xsltproc xslt/version.xslt xml/versions.xml` prints mainline.
-     Add `--stringparam VERSION stable` for stable. The `dev` and `stable` targets already do this.
+   - Versions: `xsltproc --stringparam VERSION mainline xslt/version.xslt xml/versions.xml` prints mainline.
+     Use `VERSION stable` for stable. The parameter is needed: its default, `development`,
+     matches no tag in `xml/versions.xml`, so the `dev` target as written prints nothing.
+   - Stable branch: strip the last part of the stable version, or read `changes` from the stable `<download>`.
    - News: a short new template that prints the latest events from `xml/index.xml` as list items.
-   - Banner: the text of `xml/banner.xml`.
+   - Banner: the text of `xml/banner.xml`, with `<link url>` turned into `<a href>`.
+     If the banner is empty, drop the whole `<aside>`.
    - Fill the markers with `sed`.
 5. Add the JS copy rule and the gzip line.
 6. Decide how blog posts and the `Security` tag get into the news list.

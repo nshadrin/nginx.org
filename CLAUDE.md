@@ -50,7 +50,7 @@ Repo rules, from README.md:
 
 | File | What it is |
 |---|---|
-| `home/index.html` | The whole page. Plain HTML, about 730 lines. |
+| `home/index.html` | The whole page. Plain HTML with data markers, about 610 lines. |
 | `css/home.css` | All styles, about 710 lines. Sections are marked with comments. |
 | `js/home.js` | Theme switch, tabs, copy buttons. About 90 lines. |
 | `img/hexagons.svg` | Faint hexagon background for the hero. Holds its own light and dark colors. |
@@ -91,16 +91,16 @@ These came from review of the prototype. Keep them unless told otherwise.
 - Other projects: one compact grid. Free and maintained projects only. No intro sentences, no icons.
 - The hexagon background stays very faint and fades to nothing.
 
-## Data that goes stale
+## Data filled in by the build
 
-All of this is typed into `home/index.html` by hand. Content was last checked on 2026-12-01.
+`home/index.html` holds markers instead of release data:
+`@MAINLINE@`, `@STABLE@`, `@STABLE_BRANCH@`, `@BANNER@`, `@NEWS@`.
+The build rule that fills them is not written yet (step 4 of `redesign/INTEGRATION.md`).
+Until then, a preview shows the markers as they are.
 
-- Version numbers: 13 strings for mainline (1.31.10) and 10 for stable (1.30.8).
-  They are in the announcement bar, the Source tab, and the download table.
-- News: 8 items. Four are blog posts from blog.nginx.org, which are not in `xml/index.xml`.
-- The announcement bar text.
-
-The integration plan removes this hand work by filling these from the XML files.
+- Write a marker only where data goes. Never in a comment: the build fills every copy.
+- Blog posts and `Security` tags are not in `xml/index.xml` yet (step 6).
+- The removed hand-written news items show the target markup: `home/index.html` at commit `6be50192`.
 
 ## Not verified
 
