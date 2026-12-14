@@ -1,0 +1,709 @@
+/* nginx.org home page. One file, no dependencies. */
+
+/* ---------- Colors and fonts ---------- */
+
+:root {
+  /* Follow the system theme, unless the switch in the header says otherwise */
+  color-scheme: light dark;
+
+  /* light-dark(light value, dark value) */
+  --bg: light-dark(#ffffff, #0f1713);
+  --bg-soft: light-dark(#f1f6f2, #16211b);
+  --text: light-dark(#17231c, #e6eee8);
+  --muted: light-dark(#55655b, #9db0a4);
+  --line: light-dark(#d3dfd7, #2b3b32);
+  --link: light-dark(#00752c, #4fd683);
+  --alert: light-dark(#96500a, #f0b35a);
+  --green: #009639;        /* NGINX brand green */
+
+  /* The announcement bar is dark in both themes */
+  --notice-bg: light-dark(#10201a, #0a120e);
+  --notice-text: #dfeae3;
+  --notice-link: #4fd683;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Set by the theme switch */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 var(--sans);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 60rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+.wrap {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.section {
+  padding-block: 4rem;
+}
+
+.section-soft {
+  background: var(--bg-soft);
+}
+
+.intro {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.link-row a {
+  margin-right: 1.25rem;
+}
+
+/* Two columns: wide one on the left, narrow one on the right */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  z-index: 1;
+}
+
+/* ---------- Announcement and header ---------- */
+
+.notice {
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  font-size: 0.9rem;
+}
+
+.notice p {
+  margin-block: 0;
+  padding-block: 0.6rem;
+}
+
+.notice a {
+  margin-left: 0.75rem;
+  color: var(--notice-link);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  color: var(--green);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* The logo image. If it does not load, its alt text shows in the style above. */
+.brand img {
+  display: block;
+  height: 1.5rem;
+}
+
+.site-nav,
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+
+.site-links {
+  margin-left: auto;
+}
+
+.site-header a:not(.brand) {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header a:not(.brand):hover {
+  text-decoration: underline;
+}
+
+/* Theme switch: a sun icon and a moon icon.
+   Each icon is the label of a radio button, like the tabs. */
+
+.theme-switch {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The radio button stays in the page for keyboard use, but is not drawn */
+.theme-switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.theme-switch svg {
+  box-sizing: content-box;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0.35rem;
+  border-radius: 50%;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-switch svg:hover {
+  color: var(--text);
+}
+
+/* The icon of the theme in use */
+.theme-switch input:checked + svg {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.theme-switch input:focus-visible + svg {
+  outline: 2px solid var(--link);
+}
+
+/* ---------- Hero ---------- */
+
+/* Faint hexagons behind the headline. The shapes, the fade, and the light
+   and dark colors are all in hexagons.svg. The image lines up with the
+   right edge of the page content. */
+.hero {
+  background: url(hexagons.svg) no-repeat top right max(0px, 50vw - 35rem);
+}
+
+.lede {
+  max-width: 36rem;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--text);
+}
+
+/* ---------- Tabbed panels: install, and config examples ---------- */
+
+/* Panels follow the theme: dark text on light, or light text on dark.
+   A panel uses the other surface color, so it stands out from its section. */
+.tabs {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.section-soft .tabs {
+  background: var(--bg);
+}
+
+.code-foot {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.code-foot code {
+  color: var(--text);
+}
+
+.comment {
+  color: var(--muted);
+}
+
+.copy {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.copy:hover {
+  border-color: var(--link);
+}
+
+/* Install block in the hero: the main action of the page */
+
+.tabs-install {
+  margin-block: 2rem;
+}
+
+.install-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.install-command pre {
+  flex: 1 1 16rem;
+  margin: 0;
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+  white-space: pre-wrap;      /* wrap on small screens instead of scrolling */
+  overflow-wrap: anywhere;
+}
+
+/* The "$" is drawn by CSS, so it is never selected or copied */
+.install-command code {
+  font-size: inherit;
+}
+
+.install-command code::before {
+  content: "$ ";
+  color: var(--link);
+}
+
+.install-command .copy {
+  position: static;
+  padding: 0.55rem 1.2rem;
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--bg);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.install-command .copy:hover {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+/* Tabs */
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The radio button stays in the page for keyboard use, but is not drawn */
+.tab-list input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tab-list span {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tab-list span:hover {
+  color: var(--text);
+}
+
+.tab-list input:checked + span {
+  border-bottom-color: var(--link);
+  color: var(--text);
+}
+
+.tab-list input:focus-visible + span {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+.tab-panel {
+  position: relative;
+}
+
+/* Direct children only: the one-line command has its own layout */
+.tab-panel > pre {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+/* A panel with text in place of a command */
+.panel-text {
+  max-width: 46rem;
+  padding: 1.25rem 1.25rem 0.25rem;
+}
+
+.tab-list .tag {
+  margin: 0 0 0 0.3rem;
+}
+
+/* Same height for every config example, so the page does not jump */
+.tabs-config pre {
+  min-height: 23rem;
+}
+
+/* ---------- Term lists: commands and versions ---------- */
+
+.terms {
+  margin: 0 0 1em;
+}
+
+.terms dt {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.terms dd {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.terms code {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  font-weight: 400;
+}
+
+/* ---------- Features ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 2rem 2.5rem;
+  margin-block: 2.5rem;
+}
+
+.feature {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.feature ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature li {
+  padding-block: 0.2rem;
+}
+
+/* Every item in these lists is a link, so underline on hover only */
+.feature a {
+  text-decoration: none;
+}
+
+.feature a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Download table ---------- */
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.8rem 2rem 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+thead th {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pgp {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- News ---------- */
+
+.news {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news > li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.news time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.news p {
+  margin-bottom: 0.4em;
+}
+
+.news summary {
+  width: fit-content;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.news details ul {
+  margin: 0.6rem 0;
+  padding-left: 1.2rem;
+}
+
+.tag {
+  margin-right: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: var(--alert);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-blog {
+  color: var(--link);
+}
+
+/* ---------- Other projects ---------- */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0 2.5rem;
+  margin-top: 1.5rem;
+}
+
+/* One compact project: name on the left, links on the right, text below */
+.project {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
+  align-content: start;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.project h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.project p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* The links come last in the HTML, but sit on the first line next to the name */
+.project .project-links {
+  grid-area: 1 / 2;
+}
+
+.project-links a {
+  margin-left: 0.75rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding-block: 3rem 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-grid h2 {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.footer-grid a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.2rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-grid a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 56rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .section {
+    padding-block: 3rem;
+  }
+
+  .tabs-config pre {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  .wrap {
+    padding-inline: 1rem;
+  }
+
+  .site-links {
+    margin-left: 0;
+  }
+
+  .news > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}

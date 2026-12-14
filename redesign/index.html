@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="nginx is an HTTP web server, reverse proxy, content cache, load balancer, TCP/UDP proxy server, and mail proxy server.">
+  <title>nginx</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Announcement. Delete this block when there is nothing to announce. -->
+<aside class="notice" aria-label="Announcement">
+  <p class="wrap">
+    <strong>Security release.</strong>
+    nginx 1.31.10 and 1.30.8 fix a vulnerability when using ssl_early_data.
+    <a href="#download">Download</a>
+    <a href="https://nginx.org/en/security_advisories.html">Read the advisories</a>
+  </p>
+</aside>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://nginx.org/">
+      <img src="nginx_logo.svg" alt="nginx">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="https://nginx.org/en/docs/">Docs</a>
+      <a href="https://nginx.org/en/download.html">Download</a>
+      <a href="https://nginx.org/en/security_advisories.html">Security</a>
+      <a href="https://nginx.org/news.html">News</a>
+      <a href="https://nginx.org/en/community.html">Community</a>
+      <a href="https://blog.nginx.org/">Blog</a>
+    </nav>
+    <div class="site-links">
+      <a href="https://github.com/nginx/nginx">GitHub</a>
+      <fieldset class="theme-switch" hidden>
+        <legend class="visually-hidden">Theme</legend>
+        <label title="Light theme">
+          <input type="radio" name="theme" value="light">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="visually-hidden">Light theme</span>
+        </label>
+        <label title="Dark theme">
+          <input type="radio" name="theme" value="dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span class="visually-hidden">Dark theme</span>
+        </label>
+      </fieldset>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="section hero">
+    <div class="wrap">
+      <h1>NGINX: HTTP server, reverse&nbsp;proxy, and load balancer</h1>
+      <p class="lede">
+        nginx (“engine x”) is also an API&nbsp;gateway, an AI&nbsp;gateway, a content cache, a TCP/UDP proxy, and a mail proxy.
+        Free and open source under the
+        <a href="https://nginx.org/LICENSE">2-clause BSD License</a>.
+      </p>
+
+      <!-- Install: one tab per way to install -->
+      <div class="tabs tabs-install">
+        <fieldset class="tab-list">
+          <legend class="visually-hidden">How to install</legend>
+          <label><input type="radio" name="install" value="install-script" checked><span>One-line install</span></label>
+          <label><input type="radio" name="install" value="install-debian"><span>Debian / Ubuntu</span></label>
+          <label><input type="radio" name="install" value="install-rhel"><span>RHEL / Fedora</span></label>
+          <label><input type="radio" name="install" value="install-macos"><span>macOS</span></label>
+          <label><input type="radio" name="install" value="install-docker"><span>Docker</span></label>
+          <label><input type="radio" name="install" value="install-kubernetes"><span>Kubernetes</span></label>
+          <label><input type="radio" name="install" value="install-source"><span>Source</span></label>
+          <label><input type="radio" name="install" value="install-plus"><span>NGINX Plus <strong class="tag">Paid</strong></span></label>
+        </fieldset>
+
+        <div class="tab-panel" id="install-script">
+          <div class="install-command">
+            <pre><code>curl --proto '=https' --tlsv1.2 -fsSL https://get.nginx.org/nginx.sh | sh</code></pre>
+            <button class="copy" type="button" hidden>Copy</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="install-debian">
+          <button class="copy" type="button" hidden>Copy</button>
+<pre><code>sudo apt update
+sudo apt install nginx</code></pre>
+          <p class="code-foot">
+            This installs your distribution’s version. For the latest release, use the
+            <a href="https://nginx.org/en/linux_packages.html">nginx.org packages</a>.
+          </p>
+        </div>
+
+        <div class="tab-panel" id="install-rhel">
+          <button class="copy" type="button" hidden>Copy</button>
+<pre><code>sudo dnf install nginx
+sudo systemctl enable --now nginx</code></pre>
+          <p class="code-foot">
+            This installs your distribution’s version. For the latest release, use the
+            <a href="https://nginx.org/en/linux_packages.html">nginx.org packages</a>.
+          </p>
+        </div>
+
+        <div class="tab-panel" id="install-macos">
+          <button class="copy" type="button" hidden>Copy</button>
+<pre><code>brew install nginx
+brew services start nginx</code></pre>
+          <p class="code-foot">Homebrew’s nginx listens on port 8080.</p>
+        </div>
+
+        <div class="tab-panel" id="install-docker">
+          <button class="copy" type="button" hidden>Copy</button>
+<pre><code>docker run --name nginx -p 8080:80 -d nginx</code></pre>
+          <p class="code-foot">Then open <code>http://localhost:8080</code>.</p>
+        </div>
+
+        <div class="tab-panel" id="install-kubernetes">
+          <div class="panel-text">
+            <p>
+              For Kubernetes, use NGINX Ingress Controller or NGINX Gateway Fabric.
+              Install steps, Helm charts, and migration tools are on a separate site:
+            </p>
+            <p><a href="https://kubernetes.nginx.org/">https://kubernetes.nginx.org</a></p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="install-source">
+          <button class="copy" type="button" hidden>Copy</button>
+<pre><code>curl -O https://nginx.org/download/nginx-1.31.10.tar.gz
+tar -xzf nginx-1.31.10.tar.gz
+cd nginx-1.31.10
+./configure
+make
+sudo make install</code></pre>
+          <p class="code-foot link-row">
+            <a href="https://github.com/nginx/nginx">Source code on GitHub</a>
+            <a href="https://nginx.org/en/docs/install.html">Build options</a>
+            <a href="#download">All downloads</a>
+          </p>
+        </div>
+
+        <div class="tab-panel" id="install-plus">
+          <div class="panel-text">
+            <p>
+              <strong>NGINX Plus is a paid product.</strong>
+              It is the commercial edition of nginx, sold by F5, with extra features for enterprise use.
+              F5 offers a free 30-day trial.
+            </p>
+            <p>The other tabs install the free, open source nginx.</p>
+          </div>
+          <p class="code-foot link-row">
+            <a href="https://www.f5.com/products/nginx/nginx-plus">About NGINX Plus</a>
+            <a href="https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-plus/">Install guide</a>
+          </p>
+        </div>
+      </div>
+
+      <p class="actions">
+        <a class="button" href="https://nginx.org/en/docs/">Read the docs</a>
+        <a class="button" href="https://nginx.org/en/docs/beginners_guide.html">Beginner’s Guide</a>
+      </p>
+      <p class="small">
+        Latest: <a href="#download">1.31.10 mainline</a> and <a href="#download">1.30.8 stable</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Configure -->
+  <section class="section section-soft" id="configure">
+    <div class="wrap">
+      <h2>Configure it in a few lines</h2>
+      <div class="split">
+
+        <div class="tabs tabs-config">
+          <fieldset class="tab-list">
+            <legend class="visually-hidden">Example configuration</legend>
+            <label><input type="radio" name="config" value="conf-static" checked><span>Static site</span></label>
+            <label><input type="radio" name="config" value="conf-proxy"><span>Reverse&nbsp;proxy</span></label>
+            <label><input type="radio" name="config" value="conf-balance"><span>Load balancer</span></label>
+            <label><input type="radio" name="config" value="conf-https"><span>HTTPS</span></label>
+          </fieldset>
+
+          <div class="tab-panel" id="conf-static">
+            <button class="copy" type="button" hidden>Copy</button>
+<pre><code><span class="comment"># Serve files from a folder</span>
+server {
+    listen 80;
+    server_name example.com;
+
+    root /var/www/example;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="conf-proxy">
+            <button class="copy" type="button" hidden>Copy</button>
+<pre><code><span class="comment"># Pass requests to an app on port 3000</span>
+server {
+    listen 80;
+    server_name app.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="conf-balance">
+            <button class="copy" type="button" hidden>Copy</button>
+<pre><code><span class="comment"># Spread requests across three servers</span>
+upstream backend {
+    least_conn;
+    server 10.0.0.11:8080;
+    server 10.0.0.12:8080;
+    server 10.0.0.13:8080 backup;
+}
+
+server {
+    listen 80;
+
+    location / {
+        proxy_pass http://backend;
+    }
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="conf-https">
+            <button class="copy" type="button" hidden>Copy</button>
+<pre><code><span class="comment"># TLS with HTTP/2 and HTTP/3</span>
+server {
+    listen 443 ssl;
+    listen 443 quic reuseport;
+    http2 on;
+    server_name example.com;
+
+    ssl_certificate     /etc/ssl/example.com.crt;
+    ssl_certificate_key /etc/ssl/example.com.key;
+
+    add_header Alt-Svc 'h3=":443"; ma=86400';
+    root /var/www/example;
+}</code></pre>
+          </div>
+
+          <p class="code-foot">
+            Save it in <code>/etc/nginx/conf.d/</code>, then run <code>nginx -s reload</code>.
+          </p>
+        </div>
+
+        <div>
+          <h3>Everyday commands</h3>
+          <dl class="terms">
+            <dt><code>nginx -t</code></dt>
+            <dd>Check the configuration for errors.</dd>
+            <dt><code>nginx -s reload</code></dt>
+            <dd>Apply a new configuration. Open connections are not dropped.</dd>
+            <dt><code>nginx -s quit</code></dt>
+            <dd>Stop after current requests finish.</dd>
+          </dl>
+          <p><a href="https://nginx.org/en/docs/control.html">More on controlling nginx</a></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <h2>What nginx does</h2>
+      <p class="intro">
+        The world’s most popular web server, according to
+        <a href="https://news.netcraft.com/archives/category/web-server-survey/">Netcraft</a>.
+        Light on memory: 10,000 inactive keep-alive connections take about 2.5&nbsp;MB.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>Web server</h3>
+          <ul>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_index_module.html">Static and index files</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_autoindex_module.html">Directory listings</a></li>
+            <li><a href="https://nginx.org/en/docs/http/request_processing.html">Virtual servers</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_gzip_module.html">Gzip compression</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_core_module.html#open_file_cache">Open file cache</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout">Keep-alive connections</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_ssi_module.html">Server-side includes</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_image_filter_module.html">Image transformation</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_mp4_module.html">MP4 streaming</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_dav_module.html">WebDAV methods</a></li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>Proxy and cache</h3>
+          <ul>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html">Reverse&nbsp;proxy with caching</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html">Load balancing</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html">FastCGI</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_uwsgi_module.html">uwsgi</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_scgi_module.html">SCGI</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_memcached_module.html">memcached</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_mirror_module.html">Request mirroring</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_split_clients_module.html">A/B testing</a></li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>TLS and access</h3>
+          <ul>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html">SSL and TLS with SNI</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_v2_module.html">HTTP/2</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_v3_module.html">HTTP/3</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_access_module.html">Access by IP address</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_auth_basic_module.html">Basic authentication</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_auth_request_module.html">Authentication by subrequest</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_referer_module.html">Referer validation</a></li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>Traffic control</h3>
+          <ul>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_limit_req_module.html">Request rate limits</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_limit_conn_module.html">Connection limits</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_core_module.html#limit_rate">Response rate limits</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html">URI rewriting</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_core_module.html#error_page">Error page redirects</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_geo_module.html">Rules by client address</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_geoip_module.html">IP geolocation</a></li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>TCP, UDP, and mail</h3>
+          <ul>
+            <li><a href="https://nginx.org/en/docs/stream/ngx_stream_proxy_module.html">TCP and UDP proxy</a></li>
+            <li><a href="https://nginx.org/en/docs/stream/ngx_stream_ssl_module.html">TLS for TCP</a></li>
+            <li><a href="https://nginx.org/en/docs/stream/ngx_stream_ssl_preread_module.html">SNI preread</a></li>
+            <li><a href="https://nginx.org/en/docs/stream/ngx_stream_upstream_module.html">Stream load balancing</a></li>
+            <li><a href="https://nginx.org/en/docs/stream/ngx_stream_access_module.html">Stream access control</a></li>
+            <li><a href="https://nginx.org/en/docs/mail/ngx_mail_imap_module.html">IMAP proxy</a></li>
+            <li><a href="https://nginx.org/en/docs/mail/ngx_mail_pop3_module.html">POP3 proxy</a></li>
+            <li><a href="https://nginx.org/en/docs/mail/ngx_mail_smtp_module.html">SMTP proxy</a></li>
+            <li><a href="https://nginx.org/en/docs/mail/ngx_mail_auth_http_module.html">Mail authentication</a></li>
+            <li><a href="https://nginx.org/en/docs/mail/ngx_mail_ssl_module.html#starttls">STARTTLS for mail</a></li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>Operations and scripting</h3>
+          <ul>
+            <li><a href="https://nginx.org/en/docs/control.html#reconfiguration">Reload without downtime</a></li>
+            <li><a href="https://nginx.org/en/docs/control.html#upgrade">Upgrade without downtime</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_log_module.html#log_format">Access log formats</a></li>
+            <li><a href="https://nginx.org/en/docs/syslog.html">Syslog logging</a></li>
+            <li><a href="https://nginx.org/en/docs/control.html#logs">Log rotation</a></li>
+            <li><a href="https://nginx.org/en/docs/events.html">epoll, kqueue, and other event methods</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_core_module.html#aio">File AIO</a></li>
+            <li><a href="https://nginx.org/en/docs/njs/index.html">njs scripting</a></li>
+            <li><a href="https://nginx.org/en/docs/http/ngx_http_perl_module.html">Embedded Perl</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p><a href="https://nginx.org/en/">See the full feature list</a></p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section section-soft" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="intro">Mainline has the newest features. Stable gets major bug fixes only.</p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Version</th>
+              <th scope="col">Source</th>
+              <th scope="col">Windows</th>
+              <th scope="col">Changes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1.31.10 mainline</th>
+              <td>
+                <a href="https://nginx.org/download/nginx-1.31.10.tar.gz">nginx-1.31.10.tar.gz</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-1.31.10.tar.gz.asc">pgp</a>
+              </td>
+              <td>
+                <a href="https://nginx.org/download/nginx-1.31.10.zip">nginx-1.31.10.zip</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-1.31.10.zip.asc">pgp</a>
+              </td>
+              <td><a href="https://nginx.org/en/CHANGES">CHANGES</a></td>
+            </tr>
+            <tr>
+              <th scope="row">1.30.8 stable</th>
+              <td>
+                <a href="https://nginx.org/download/nginx-1.30.8.tar.gz">nginx-1.30.8.tar.gz</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-1.30.8.tar.gz.asc">pgp</a>
+              </td>
+              <td>
+                <a href="https://nginx.org/download/nginx-1.30.8.zip">nginx-1.30.8.zip</a>
+                <a class="pgp" href="https://nginx.org/download/nginx-1.30.8.zip.asc">pgp</a>
+              </td>
+              <td><a href="https://nginx.org/en/CHANGES-1.30">CHANGES-1.30</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="link-row">
+        <a href="https://nginx.org/en/linux_packages.html">Linux packages</a>
+        <a href="https://nginx.org/en/download.html">Legacy versions</a>
+        <a href="https://github.com/nginx/nginx">Source on GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- News: releases from nginx.org/news.html, mixed with posts from blog.nginx.org -->
+  <section class="section" id="news">
+    <div class="wrap">
+      <h2>Latest news</h2>
+
+      <ul class="news">
+        <li>
+          <time datetime="2026-12-01">2026-12-01</time>
+          <div>
+            <p>
+              <span class="tag tag-blog">Blog</span>
+              <a href="https://blog.nginx.org/blog/kubernetes-security-the-importance-of-actively-maintained-projects">Kubernetes security: The importance of actively maintained projects</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-30">2026-11-30</time>
+          <div>
+            <p>
+              <span class="tag tag-blog">Blog</span>
+              <a href="https://blog.nginx.org/blog/get-nginx-security-fixes-the-day-they-ship-a-one-line-installer-for-nginx-open-source">Get NGINX security fixes the day they ship: A one-line installer for NGINX Open Source</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-27">2026-11-27</time>
+          <div>
+            <p>
+              <span class="tag tag-blog">Blog</span>
+              <a href="https://blog.nginx.org/blog/moving-off-ingress-nginx-without-rewriting-your-ingress-resources">Moving off Ingress-NGINX without rewriting your Ingress resources</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-23">2026-11-23</time>
+          <div>
+            <p>
+              <span class="tag">Security</span>
+              <a href="https://nginx.org/en/download.html">nginx 1.30.8</a> stable and
+              <a href="https://nginx.org/en/download.html">nginx 1.31.10</a> mainline are out.
+              They fix <a href="https://nginx.org/en/security_advisories.html">excessive CPU usage</a> when using ssl_early_data (CVE-2026-132779).
+            </p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-20">2026-11-20</time>
+          <div>
+            <p>
+              <span class="tag tag-blog">Blog</span>
+              <a href="https://blog.nginx.org/blog/nginx-gateway-fabric-2-9-api-key-authentication-availability-on-nutanix-kubernetes-platform-and-snippets-for-tcp-and-udp-traffic">NGINX Gateway Fabric 2.9</a>
+              adds API key authentication.
+              <a href="https://blog.nginx.org/blog/nginx-ingress-controller-5-8-connection-limits-auth-response-headers-and-offline-helm-installs">NGINX Ingress Controller 5.8</a>
+              adds connection limits per client.
+            </p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-18">2026-11-18</time>
+          <div>
+            <p>
+              <span class="tag">Security</span>
+              <a href="https://nginx.org/en/download.html">nginx 1.30.7</a> stable and
+              <a href="https://nginx.org/en/download.html">nginx 1.31.9</a> mainline are out.
+              <a href="https://blog.nginx.org/blog/nginx-1-31-9-stricter-header-parsing-flood-detection-for-chunked-request-bodies-and-protocol-fixes-for-http-2-and-http-3">What is new in 1.31.9</a>
+            </p>
+            <details>
+              <summary>10 vulnerabilities fixed</summary>
+              <ul>
+                <li>Use-after-free in resolver (CVE-2026-123634)</li>
+                <li>Memory corruption in HTTP/2 flow control (CVE-2026-123007)</li>
+                <li>Use-after-free in HTTP/3 (CVE-2026-121810)</li>
+                <li>Use-after-free in HTTP/2 (CVE-2026-123633)</li>
+                <li>Infinite loop while reading client request body over TLS 1.3 (CVE-2026-118899)</li>
+                <li>Use-after-free in mail proxy module (CVE-2026-113425)</li>
+                <li>NULL pointer dereference when using PROXY protocol version 2 (CVE-2026-120993)</li>
+                <li>Buffer overflow when using alias with try_files (CVE-2026-125283)</li>
+                <li>SNI bypass in client certificate validation in stream module (CVE-2026-120967)</li>
+                <li>Insufficient validation in stream ssl_preread module (CVE-2026-123640)</li>
+              </ul>
+              <p><a href="https://nginx.org/en/security_advisories.html">Security advisories</a></p>
+            </details>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-10-21">2026-10-21</time>
+          <div>
+            <p>
+              <a href="https://nginx.org/en/download.html">nginx 1.31.8</a> mainline is out.
+              <a href="https://blog.nginx.org/blog/nginx-1-31-8-working-directory-validation-portability-improvements-and-quieter-kernel-tls-logs">What is new in 1.31.8</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-10-14">2026-10-14</time>
+          <div>
+            <p>
+              <span class="tag">Security</span>
+              <a href="https://nginx.org/en/download.html">nginx 1.30.6</a> stable,
+              <a href="https://nginx.org/en/download.html">nginx 1.31.7</a> mainline, and
+              <a href="https://nginx.org/en/docs/njs/changes.html#njs1.0.2">njs 1.0.2</a> are out.
+            </p>
+            <details>
+              <summary>7 vulnerabilities fixed</summary>
+              <ul>
+                <li>Buffer overflow when using alias with rewrite (CVE-2026-15176)</li>
+                <li>Buffer overflow when evaluating string expressions with variables (CVE-2026-93479)</li>
+                <li>Request body injection in HTTP/3 (CVE-2026-95101)</li>
+                <li>Session forgery when using TLS session ticket key rotation (CVE-2026-97629)</li>
+                <li>Use-after-free when using ngx_http_ssi_module with AIO (CVE-2026-97205)</li>
+                <li>njs: memory exhaustion when parsing malformed XML (CVE-2026-101025)</li>
+                <li>njs: inconsistent XML attribute values affecting signed XML validation (CVE-2026-101019)</li>
+              </ul>
+              <p class="link-row">
+                <a href="https://nginx.org/en/security_advisories.html">Security advisories</a>
+                <a href="https://nginx.org/en/docs/njs/security.html#advisories">njs security advisories</a>
+              </p>
+            </details>
+          </div>
+        </li>
+      </ul>
+
+      <p class="link-row">
+        <a href="https://nginx.org/news.html">Older news</a>
+        <a href="https://blog.nginx.org/">All blog posts</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Other projects. Each one: name, one line of text, and one or two links. -->
+  <section class="section section-soft" id="projects">
+    <div class="wrap">
+      <h2>Other NGINX projects</h2>
+
+      <div class="projects">
+        <article class="project">
+          <h3>NGINX JavaScript</h3>
+          <p>njs adds scripting to nginx, in an ECMAScript-compatible language.</p>
+          <p class="project-links">
+            <a href="https://nginx.org/en/docs/njs/">Docs</a>
+            <a href="https://github.com/nginx/njs">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>ACME module</h3>
+          <p>Gets and renews TLS certificates on its own.</p>
+          <p class="project-links">
+            <a href="https://nginx.org/en/docs/http/ngx_http_acme_module.html">Docs</a>
+            <a href="https://github.com/nginx/nginx-acme">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>OpenTelemetry module</h3>
+          <p>Sends request traces to an OpenTelemetry collector.</p>
+          <p class="project-links">
+            <a href="https://nginx.org/en/docs/ngx_otel_module.html">Docs</a>
+            <a href="https://github.com/nginx/nginx-otel">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>NGINX Ingress Controller</h3>
+          <p>Ingress for Kubernetes. Not the same as the community ingress-nginx.</p>
+          <p class="project-links">
+            <a href="https://docs.nginx.com/nginx-ingress-controller/">Docs</a>
+            <a href="https://github.com/nginx/kubernetes-ingress">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>NGINX Gateway Fabric</h3>
+          <p>The Kubernetes Gateway API, with NGINX as the data plane.</p>
+          <p class="project-links">
+            <a href="https://docs.nginx.com/nginx-gateway-fabric/">Docs</a>
+            <a href="https://github.com/nginx/nginx-gateway-fabric">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>kubernetes.nginx.org</h3>
+          <p>Guides and migration tools for NGINX on Kubernetes.</p>
+          <p class="project-links">
+            <a href="https://kubernetes.nginx.org/">Site</a>
+            <a href="https://github.com/nginx/kubernetes.nginx.org">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Docker images</h3>
+          <p>The official nginx images, and a variant that runs without root.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/docker-nginx">Code</a>
+            <a href="https://github.com/nginx/docker-nginx-unprivileged">Unprivileged</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Linux packages</h3>
+          <p>Packages from nginx.org for nginx and its modules.</p>
+          <p class="project-links">
+            <a href="https://nginx.org/en/linux_packages.html">Docs</a>
+            <a href="https://github.com/nginx/pkg-oss">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Ansible roles</h3>
+          <p>Install nginx and manage its configuration with Ansible.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/ansible-role-nginx">Install</a>
+            <a href="https://github.com/nginx/ansible-role-nginx-config">Config</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Prometheus exporter</h3>
+          <p>Publishes nginx metrics for Prometheus to collect.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/nginx-prometheus-exporter">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>S3 gateway</h3>
+          <p>Serves and caches files from Amazon S3 or compatible storage.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/nginx-s3-gateway">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Rust bindings</h3>
+          <p>ngx-rust lets you write nginx modules in Rust.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/ngx-rust">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Test suite</h3>
+          <p>The tests for nginx. For people who build nginx or write modules.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/nginx-tests">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>nginx.org website</h3>
+          <p>The source of this website and its documentation.</p>
+          <p class="project-links">
+            <a href="https://github.com/nginx/nginx.org">Code</a>
+          </p>
+        </article>
+        <article class="project">
+          <h3>Documentation website</h3>
+          <p>The source of docs.nginx.com.</p>
+          <p class="project-links">
+            <a href="https://docs.nginx.com/">Site</a>
+            <a href="https://github.com/nginx/documentation">Code</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <nav aria-label="nginx">
+      <h2>nginx</h2>
+      <a href="https://nginx.org/en/">About</a>
+      <a href="https://nginx.org/en/download.html">Download</a>
+      <a href="https://nginx.org/en/security_advisories.html">Security</a>
+      <a href="https://nginx.org/news.html">News</a>
+    </nav>
+    <nav aria-label="Learn">
+      <h2>Learn</h2>
+      <a href="https://nginx.org/en/docs/">Documentation</a>
+      <a href="https://nginx.org/en/docs/beginners_guide.html">Beginner’s Guide</a>
+      <a href="https://nginx.org/en/docs/faq.html">FAQ</a>
+      <a href="https://nginx.org/en/books.html">Books</a>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Community</h2>
+      <a href="https://community.nginx.org">Forum</a>
+      <a href="https://nginx.org/en/community.html">Get involved</a>
+      <a href="https://blog.nginx.org/">Blog</a>
+      <a href="https://x.com/nginxorg">x.com</a>
+    </nav>
+    <nav aria-label="More">
+      <h2>More</h2>
+      <a href="https://nginx.org/en/docs/njs/">njs</a>
+      <a href="https://github.com/nginx/kubernetes-ingress">Ingress Controller</a>
+      <a href="https://github.com/nginx/nginx-gateway-fabric">Gateway Fabric</a>
+      <a href="https://nginx.org/en/enterprise.html">Enterprise</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="small">
+      Originally written by <a href="http://sysoev.ru/en/">Igor Sysoev</a>.
+      Enterprise distributions, commercial support, and training are
+      <a href="https://nginx.org/en/enterprise.html">available from F5, Inc.</a>
+    </p>
+    <p class="small">© F5, Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

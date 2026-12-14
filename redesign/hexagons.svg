@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+  <!-- Faint hexagon outlines that fade out from the top center.
+       Used as the background of the hero section in style.css. -->
+  <style>
+    /* Light theme */
+    .hex {
+      fill: none;
+      stroke: #009639;
+      stroke-opacity: 0.28;
+    }
+
+    /* Dark theme. A browser picks this from the page's color-scheme. */
+    @media (prefers-color-scheme: dark) {
+      .hex {
+        stroke: #4fd683;
+        stroke-opacity: 0.2;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- One tile of the honeycomb: a hexagon and the edge that joins the next row -->
+    <pattern id="hexagons" width="52" height="90" patternUnits="userSpaceOnUse">
+      <path class="hex" d="M26 0 52 15v30L26 60 0 45V15zM26 60v30"/>
+    </pattern>
+
+    <!-- The fade: visible at the top center, gone at the left, right, and bottom edges -->
+    <radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="380" cy="0" r="380" gradientTransform="scale(1 1.05)">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade-mask">
+      <rect width="760" height="400" fill="url(#fade)"/>
+    </mask>
+  </defs>
+
+  <rect width="760" height="400" fill="url(#hexagons)" mask="url(#fade-mask)"/>
+</svg>
