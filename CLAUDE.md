@@ -6,7 +6,7 @@ but the build does not use them yet. The live site is unchanged.
 ## Start here
 
 - Build the new homepage: `make homepage`. It writes `libxslt/index.html` from `home/index.html`.
-  Preview it with Docker (below). `js/` is not served there until step 5 of `redesign/INTEGRATION.md`.
+  Preview it with Docker (below). Do not leave a `gzip/` folder behind: the dev image would serve it.
 - Build the existing site: `make`. Output goes to `libxslt/`. README.md lists the tools.
 - Run the existing site locally: `docker compose up --build --watch`, then open http://localhost:8001/.
 - Next task: wire the prototype into the build. The plan is in `redesign/INTEGRATION.md`.
@@ -23,7 +23,7 @@ but the build does not use them yet. The live site is unchanged.
 | `xsls/` | Page templates in XSLScript. `body`, `style`, and `menu` hold the shared layout. |
 | `xslt/` | Generated from `xsls/` by `tools/xslscript.pl`. Committed. Do not edit by hand. |
 | `dtd/` | Schemas. The build validates every XML file with `xmllint --valid`. |
-| `css/`, `img/` | Site styles and images. `css/*.css` is copied to `libxslt/css/`. |
+| `css/`, `js/`, `img/` | Styles, scripts, images. `css/*.css` and `js/*.js` are copied to `libxslt/`. |
 | `text/`, `binary/` | CHANGES files, license, keys, favicon. Copied as they are. |
 | `GNUmakefile` | The whole build. `xml/<lang>/GNUmakefile` lists the pages of each language. |
 

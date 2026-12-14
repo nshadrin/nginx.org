@@ -15,6 +15,15 @@ services:
         - path: ./css
           target: /var/www/libxslt/css
           action: sync
+        - path: ./js
+          target: /var/www/libxslt/js
+          action: sync
+        - path: ./home
+          target: /var/www/home
+          action: sync
+        - path: ./img
+          target: /var/www/img
+          action: sync
     tmpfs:
       - /var/www/xslt
     volumes:

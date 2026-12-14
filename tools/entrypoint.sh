@@ -8,14 +8,14 @@ make -C /var/www
 TRIGGER="/tmp/rebuild_trigger"
 
 # 1. File Watcher (Background)
-# Monitors xml and xsls directories.
+# Monitors xml, xsls, and home directories.
 # Excludes generated files (dirindex.xml, varindex.xml) to prevent feedback loops.
 echo "Starting file watcher..."
 inotifywait -m -r \
     -e close_write,moved_to,create \
     --exclude '(dirindex|varindex)\.xml$' \
     --format '%w%f' \
-    /var/www/xml /var/www/xsls \
+    /var/www/xml /var/www/xsls /var/www/home \
 | while read file; do
     touch "$TRIGGER"
 done &

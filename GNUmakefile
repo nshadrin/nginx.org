@@ -75,13 +75,14 @@ YEARS = 								\
 		2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019	\
 		2020 2021 2022 2023 2024 2025 2026
 
-all:		homepage news arx 404 css $(LANGS)
+all:		homepage news arx 404 css js $(LANGS)
 
 homepage:	$(OUT)/index.html
 news:		$(OUT)/news.html $(OUT)/index.rss
 arx:		$(foreach year,$(YEARS),$(OUT)/$(year).html)
 404:		$(OUT)/404.html
 css:		$(foreach f,$(wildcard css/*.css),$(OUT)/$(f))
+js:		$(foreach f,$(wildcard js/*.js),$(OUT)/$(f))
 
 
 DIRIND_DEPS =
@@ -216,6 +217,10 @@ $(OUT)/css/%.css:      css/%.css
 		mkdir -p $(dir $@)
 		cp $< $@
 
+$(OUT)/js/%.js:		js/%.js
+		mkdir -p $(dir $@)
+		cp $< $@
+
 genapi:
 	$(MAKE) -C yaml
 
@@ -346,6 +351,7 @@ do_gzip:	$(addsuffix .gz, $(wildcard $(ZIP)/*.html))		\
 		$(addsuffix .gz, $(wildcard $(ZIP)/ru/CHANGES.ru-?.??))	\
 		$(addsuffix .gz, $(wildcard $(ZIP)/keys/*.key))		\
 		$(addsuffix .gz, $(wildcard $(ZIP)/css/*.css))		\
+		$(addsuffix .gz, $(wildcard $(ZIP)/js/*.js))		\
 		$(addsuffix .gz, $(wildcard $(ZIP)/img/*.svg))		\
 
 	find $(ZIP) -type f ! -name '*.gz' -exec test \! -e {}.gz \; -print

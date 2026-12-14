@@ -17,10 +17,10 @@ This is option 2 below.
   The 8 links to `/download/` files stay absolute: those files are not in this repo.
 - CSS: put it in `css/`. The `css` make target copies `css/*.css` to `libxslt/css/`.
 - SVG: put it in `img/`. `img/*.svg` is already in the gzip list.
-- JS: there is no rule for it. Add a folder, a copy rule, and a line in the `do_gzip` list.
+- JS: done. `js/*.js` has a copy rule and a line in the `do_gzip` list.
 - Logo: resolved. The page uses `img/logo.png`, the old site logo restored from repo history.
   The existing `img/nginx_logo.svg` and `img/nginx_logo_dark.svg` are not touched.
-- Local dev: `docker-compose.yml` watches `xml/`, `xsls/`, and `css/` only. Add any new folder.
+- Local dev: done. `docker-compose.yml` also watches `js/`, `home/`, and `img/`.
 - Theme: the switch works on the homepage only. Inner pages follow the system theme.
 
 ## Options for the index page
@@ -55,7 +55,9 @@ How often things change, from one year of history: news 34 times, versions 18, b
      With `xml/banner.xml` it prints the banner text, links included.
    - `sed` fills the markers. An empty banner removes the whole `<aside>`.
    - `xml/homepage.xml` is no longer used by the build. Remove it in step 7.
-5. Add the JS copy rule and the gzip line.
+5. Done: `GNUmakefile` copies `js/*.js` to `libxslt/js/` (`js` target, part of `all`) and gzips it.
+   Local dev: `docker-compose.yml` also syncs `js/`, `home/`, and `img/`, and `tools/entrypoint.sh`
+   rebuilds when `home/` changes.
 6. Decide how blog posts and the `Security` tag get into the news list.
    Simplest: add optional `tag` and `url` attributes to `<event>` in `dtd/news.dtd`.
 7. Keep `xml/homepage.xml` until the new page is live, then remove it and its rule.
