@@ -34,15 +34,16 @@ X:template = "/news" {
     <title> !{@name} </title>
     <link> !{$SITE} </link>
     <description />
-    !! "event";
+    <!-- Blog posts are listed on the homepage only -->
+    !! "event[not(@tag = 'blog')]";
     </channel>
     </rss>
 }
 
 
-X:template = "event[position() &lt;= 10]" {
+X:template = "event[count(preceding-sibling::event[not(@tag = 'blog')]) &lt; 10]" {
 
-    X:var year = { !{substring(../event[position()=1]/@date, 1, 4)} }
+    X:var year = { !{substring(../event[not(@tag = 'blog')][1]/@date, 1, 4)} }
     X:var y = { !{substring(@date, 1, 4)} }
 
     X:var page = {

@@ -43,7 +43,7 @@ defaults, and extensive hardening across the engines and nginx modules.
 </para>
 </event>
 
-<event date="2026-12-09">
+<event date="2026-12-09" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.9</link>
 stable and
@@ -65,7 +65,30 @@ in the ngx_http_mp4_module (CVE-2026-141138).
 </para>
 </event>
 
-<event date="2026-11-23">
+<event date="2026-12-01" tag="blog"
+       url="https://blog.nginx.org/blog/kubernetes-security-the-importance-of-actively-maintained-projects">
+<para>
+Kubernetes security:
+The importance of actively maintained projects
+</para>
+</event>
+
+<event date="2026-11-30" tag="blog"
+       url="https://blog.nginx.org/blog/get-nginx-security-fixes-the-day-they-ship-a-one-line-installer-for-nginx-open-source">
+<para>
+Get NGINX security fixes the day they ship:
+A one-line installer for NGINX Open Source
+</para>
+</event>
+
+<event date="2026-11-27" tag="blog"
+       url="https://blog.nginx.org/blog/moving-off-ingress-nginx-without-rewriting-your-ingress-resources">
+<para>
+Moving off Ingress-NGINX without rewriting your Ingress resources
+</para>
+</event>
+
+<event date="2026-11-23" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.8</link>
 stable and
@@ -77,7 +100,16 @@ vulnerability when using ssl_early_data (CVE-2026-132779).
 </para>
 </event>
 
-<event date="2026-11-18">
+<event date="2026-11-20" tag="blog">
+<para>
+<link url="https://blog.nginx.org/blog/nginx-gateway-fabric-2-9-api-key-authentication-availability-on-nutanix-kubernetes-platform-and-snippets-for-tcp-and-udp-traffic">NGINX Gateway Fabric 2.9</link>
+adds API key authentication.
+<link url="https://blog.nginx.org/blog/nginx-ingress-controller-5-8-connection-limits-auth-response-headers-and-offline-helm-installs">NGINX Ingress Controller 5.8</link>
+adds connection limits per client.
+</para>
+</event>
+
+<event date="2026-11-18" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.7</link>
 stable and
@@ -114,7 +146,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2026-10-14">
+<event date="2026-10-14" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.6</link>
 stable and
@@ -135,7 +167,7 @@ vulnerability when using ngx_http_ssi_module with AIO (CVE-2026-97205).
 </para>
 </event>
 
-<event date="2026-10-14">
+<event date="2026-10-14" tag="security">
 <para>
 <link doc="en/docs/njs/index.xml">njs-1.0.2</link>
 version has been
@@ -148,7 +180,7 @@ affecting signed XML validation (CVE-2026-101019).
 </para>
 </event>
 
-<event date="2026-09-15">
+<event date="2026-09-15" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.5</link>
 stable and
@@ -172,7 +204,7 @@ module.
 </para>
 </event>
 
-<event date="2026-09-02">
+<event date="2026-09-02" tag="security">
 <para>
 <link doc="en/docs/njs/index.xml">njs-1.0.1</link>
 version has been
@@ -201,7 +233,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2026-07-15">
+<event date="2026-07-15" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.4</link>
 stable and
@@ -232,7 +264,7 @@ request validation.
 </para>
 </event>
 
-<event date="2026-06-17">
+<event date="2026-06-17" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.3</link>
 stable and
@@ -251,7 +283,7 @@ vulnerability in the ngx_http_v3_module (CVE-2026-42530).
 </para>
 </event>
 
-<event date="2026-05-22">
+<event date="2026-05-22" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.2</link>
 stable and
@@ -263,7 +295,7 @@ vulnerability in the ngx_http_rewrite_module (CVE-2026-9256).
 </para>
 </event>
 
-<event date="2026-05-19">
+<event date="2026-05-19" tag="security">
 <para>
 <link doc="en/docs/njs/index.xml">njs-0.9.9</link>
 version has been
@@ -285,7 +317,7 @@ and
 </para>
 </event>
 
-<event date="2026-05-13">
+<event date="2026-05-13" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.30.1</link>
 stable and
@@ -372,7 +404,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2026-03-24">
+<event date="2026-03-24" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.28.3</link>
 stable and
@@ -418,7 +450,7 @@ and logical assignment operators
 </para>
 </event>
 
-<event date="2026-02-04">
+<event date="2026-02-04" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.28.2</link>
 stable and
@@ -620,7 +652,7 @@ for the <link doc="en/docs/njs/engine.xml">QuickJS</link> engine.
 </para>
 </event>
 
-<event date="2025-02-05">
+<event date="2025-02-05" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.26.3</link>
 stable version has been released,
@@ -630,7 +662,7 @@ vulnerability (CVE-2025-23419).
 </para>
 </event>
 
-<event date="2025-02-05">
+<event date="2025-02-05" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.27.4</link>
 mainline version has been released, featuring
@@ -738,7 +770,7 @@ instead of nginx mailing list.
 </para>
 </event>
 
-<event date="2024-08-14">
+<event date="2024-08-14" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.26.2</link>
 stable and
@@ -766,7 +798,7 @@ The <link doc="en/docs/njs/index.xml">njs</link> project has officially moved to
 </para>
 </event>
 
-<event date="2024-05-29">
+<event date="2024-05-29" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.26.1</link>
 stable and
@@ -837,7 +869,7 @@ featuring the WebAssembly Component Model and Unit variables access from njs.
 </para>
 </event>
 
-<event date="2024-02-14">
+<event date="2024-02-14" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.25.4</link>
 mainline version has been released,
@@ -1073,7 +1105,7 @@ directive.
 </para>
 </event>
 
-<event date="2022-10-19">
+<event date="2022-10-19" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.22.1</link>
 stable and
@@ -1328,7 +1360,7 @@ features and a couple of bugfixes.
 </para>
 </event>
 
-<event date="2021-05-25">
+<event date="2021-05-25" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.20.1</link>
 stable and
@@ -1810,7 +1842,7 @@ bugfix version has been
 </para>
 </event>
 
-<event date="2019-08-13">
+<event date="2019-08-13" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.16.1</link>
 stable and
@@ -2033,7 +2065,7 @@ featuring improved Node.js support.
 </para>
 </event>
 
-<event date="2018-11-06">
+<event date="2018-11-06" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.14.1</link>
 stable and
@@ -2353,7 +2385,7 @@ featuring the
 </para>
 </event>
 
-<event date="2017-07-11">
+<event date="2017-07-11" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.12.1</link>
 stable and
@@ -2499,7 +2531,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2016-05-31">
+<event date="2016-05-31" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.10.1</link>
 stable and
@@ -2570,7 +2602,7 @@ and TCP support in
 </para>
 </event>
 
-<event date="2016-01-26">
+<event date="2016-01-26" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.8.1</link>
 stable and
@@ -2747,7 +2779,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2014-09-16">
+<event date="2014-09-16" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.6.2</link>
 stable and
@@ -2760,7 +2792,7 @@ discovered by Antoine Delignat-Lavaud
 </para>
 </event>
 
-<event date="2014-08-05">
+<event date="2014-08-05" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.6.1</link>
 stable and
@@ -2832,7 +2864,7 @@ Almost double growth in less than
 </para>
 </event>
 
-<event date="2014-03-18">
+<event date="2014-03-18" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.4.7</link>
 stable and
@@ -2850,7 +2882,7 @@ Sadosky</link>, Buenos Aires, Argentina
 </event>
 
 
-<event date="2014-03-04">
+<event date="2014-03-04" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.4.6</link>
 stable version has been released.
@@ -2899,7 +2931,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2013-11-19">
+<event date="2013-11-19" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.4.4</link>
 stable and
@@ -2971,7 +3003,7 @@ mainline version has been released.
 </para>
 </event>
 
-<event date="2013-05-13">
+<event date="2013-05-13" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.2.9</link>
 legacy version has been released,
@@ -2981,7 +3013,7 @@ security problem in some previous nginx versions (CVE-2013-2070).
 </para>
 </event>
 
-<event date="2013-05-07">
+<event date="2013-05-07" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.4.1</link>
 stable and
@@ -3239,7 +3271,7 @@ features developed in the 1.1.x branch.
 </para>
 </event>
 
-<event date="2012-04-12">
+<event date="2012-04-12" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.0.15</link>
 stable and
@@ -3259,7 +3291,7 @@ development version has been released.
 </para>
 </event>
 
-<event date="2012-03-15">
+<event date="2012-03-15" tag="security">
 <para>
 <link doc="en/download.xml">nginx-1.0.14</link>
 stable and

@@ -58,8 +58,15 @@ How often things change, from one year of history: news 34 times, versions 18, b
 5. Done: `GNUmakefile` copies `js/*.js` to `libxslt/js/` (`js` target, part of `all`) and gzips it.
    Local dev: `docker-compose.yml` also syncs `js/`, `home/`, and `img/`, and `tools/entrypoint.sh`
    rebuilds when `home/` changes.
-6. Decide how blog posts and the `Security` tag get into the news list.
-   Simplest: add optional `tag` and `url` attributes to `<event>` in `dtd/news.dtd`.
+6. Done: `<event>` in `dtd/news.dtd` has two optional attributes.
+   - `tag="security"` or `tag="blog"` puts a label on the homepage item.
+     35 security releases in `xml/index.xml` have `tag="security"` (they link to the advisories).
+   - `url="..."` links the first paragraph of the item, for a blog post title.
+   - Blog events show on the homepage only. `xsls/news.xsls` and `xsls/rss.xsls` skip them,
+     so `news.html`, the year archives, and RSS are unchanged.
+   - Four blog posts from the prototype were added to `xml/index.xml`.
+   - The homepage shows the latest 8 events (`COUNT` in `xsls/home.xsls`).
+   - Not done: the prototype folded long CVE lists into `<details>`. News items show their full text.
 7. Keep `xml/homepage.xml` until the new page is live, then remove it and its rule.
 8. Check a staging preview. Every push builds one.
 

@@ -32,15 +32,16 @@
     <title> <xsl:value-of select="@name"/> </title>
     <link> <xsl:value-of select="$SITE"/> </link>
     <description/>
-    <xsl:apply-templates select="event"/>
+    <!-- Blog posts are listed on the homepage only -->
+    <xsl:apply-templates select="event[not(@tag = 'blog')]"/>
     </channel>
     </rss>
 </xsl:template>
 
 
-<xsl:template match="event[position() &lt;= 10]">
+<xsl:template match="event[count(preceding-sibling::event[not(@tag = 'blog')]) &lt; 10]">
 
-    <xsl:variable name="year"> <xsl:value-of select="substring(../event[position()=1]/@date, 1, 4)"/> </xsl:variable>
+    <xsl:variable name="year"> <xsl:value-of select="substring(../event[not(@tag = 'blog')][1]/@date, 1, 4)"/> </xsl:variable>
     <xsl:variable name="y"> <xsl:value-of select="substring(@date, 1, 4)"/> </xsl:variable>
 
     <xsl:variable name="page">

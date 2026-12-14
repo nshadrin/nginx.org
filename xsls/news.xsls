@@ -76,19 +76,22 @@ X:template = "years/year[@year]" {
     }
 }
 
+<!-- Blog posts are listed on the homepage only -->
+X:template = "event[@tag = 'blog']" { }
+
 X:template = "event" {
 
-    X:var year = { !{substring(../event[position()=1]/@date, 1, 4)} }
+    X:var year = { !{substring(../event[not(@tag = 'blog')][1]/@date, 1, 4)} }
     X:var y = { !{substring(@date, 1, 4)} }
+    X:var n = "count(preceding-sibling::event[not(@tag = 'blog')])";
 
-    <!-- News items start at position 2 so that we skip the dropdown menu -->
-    X:if "position() = 2" {
+    X:if "$n = 0" {
         X:text disable-output-escaping="yes" {
             &lt;table class="news"&gt;
         }
     }
 
-    X:if "(not($YEAR) and ($year = $y or position() &lt; 12)) or $YEAR=$y" {
+    X:if "(not($YEAR) and ($year = $y or $n &lt; 10)) or $YEAR=$y" {
         <tr>
         <td class="date">
             <a name="{@date}" /> !{@date}
@@ -97,7 +100,7 @@ X:template = "event" {
         </tr>
     }
 
-    X:if "position() = last()" {
+    X:if "not(following-sibling::event[not(@tag = 'blog')])" {
         X:text disable-output-escaping="yes" {
             &lt;/table&gt;
         }

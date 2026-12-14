@@ -22,6 +22,8 @@
 <!ELEMENT  event        (para+) >
 <!ATTLIST  event
            date         CDATA #REQUIRED
+           tag          (security | blog) #IMPLIED
+           url          CDATA #IMPLIED
 >
 
 <!ENTITY % content      SYSTEM  "content.dtd" >

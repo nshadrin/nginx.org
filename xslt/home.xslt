@@ -6,6 +6,8 @@
 <!--
   .. HTML pieces for home/index.html, which is plain HTML, not XML.
   .. With xml/index.xml: the latest news as <li> items for @NEWS@.
+  .. An event with tag="security" or tag="blog" gets a label.
+  .. An event with url="..." links its first paragraph to that address.
   .. With xml/banner.xml: the banner text for @BANNER@.
   -->
 
@@ -16,7 +18,7 @@
 <xsl:strip-space elements="*"/>
 
 <xsl:param name="ORIGIN"/>
-<xsl:param select="6" name="COUNT"/>
+<xsl:param select="8" name="COUNT"/>
 
 <xsl:variable select="'/index.html'" name="LINK"/>
 
@@ -30,7 +32,18 @@
 <xsl:template match="event">
     <li>
     <time datetime="{@date}"> <xsl:value-of select="@date"/> </time>
-    <div> <xsl:apply-templates select="para"/> </div>
+    <div>
+    <p>
+    <xsl:if test="@tag = 'security'"> <span class="tag">Security</span> </xsl:if>
+    <xsl:if test="@tag = 'blog'"> <span class="tag tag-blog">Blog</span> </xsl:if>
+    <xsl:choose><xsl:when test="@url">
+        <a href="{@url}"> <xsl:apply-templates select="para[1]/node()"/> </a>
+    </xsl:when><xsl:otherwise>
+        <xsl:apply-templates select="para[1]/node()"/>
+    </xsl:otherwise></xsl:choose>
+    </p>
+    <xsl:apply-templates select="para[position() &gt; 1]"/>
+    </div>
     </li>
 </xsl:template>
 

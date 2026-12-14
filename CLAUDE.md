@@ -18,7 +18,7 @@ but the build does not use them yet. The live site is unchanged.
 | `xml/` | Page content. 378 XML files, mostly docs. English and Russian are built (`LANGS = en ru`). |
 | `xml/homepage.xml` | The old homepage. No longer built. To be removed (step 7). |
 | `xml/versions.xml` | Release list. Drives the download page and release signing. |
-| `xml/index.xml` | News. Drives `news.html`, the year archives, RSS, and the homepage top news. |
+| `xml/index.xml` | News. Drives `news.html`, the year archives, RSS, and the homepage news (with blog posts). |
 | `xml/banner.xml`, `xml/menu.xml` | Banner text and the side menu, shared by every page. |
 | `xsls/` | Page templates in XSLScript. `body`, `style`, and `menu` hold the shared layout. |
 | `xslt/` | Generated from `xsls/` by `tools/xslscript.pl`. Committed. Do not edit by hand. |
@@ -100,7 +100,10 @@ versions from `xml/versions.xml`, news and banner from `xml/index.xml` and `xml/
 through `xsls/home.xsls`. An empty banner removes the announcement block.
 
 - Write a marker only where data goes. Never in a comment: the build fills every copy.
-- Blog posts and `Security` tags are not in `xml/index.xml` yet (step 6).
+- News labels: `<event tag="security">` or `<event tag="blog">` in `xml/index.xml`.
+  Tag every release that fixes a vulnerability.
+- Blog post: an event with `tag="blog"`, `url="<post address>"`, and the post title as its only `<para>`.
+  Blog events show on the homepage only: news.html, the year archives, and RSS skip them.
 - The removed hand-written news items show the target markup: `home/index.html` at commit `6be50192`.
 
 ## Not verified

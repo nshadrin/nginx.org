@@ -72,19 +72,22 @@
     </xsl:if>
 </xsl:template>
 
+<!-- Blog posts are listed on the homepage only -->
+<xsl:template match="event[@tag = 'blog']"> </xsl:template>
+
 <xsl:template match="event">
 
-    <xsl:variable name="year"> <xsl:value-of select="substring(../event[position()=1]/@date, 1, 4)"/> </xsl:variable>
+    <xsl:variable name="year"> <xsl:value-of select="substring(../event[not(@tag = 'blog')][1]/@date, 1, 4)"/> </xsl:variable>
     <xsl:variable name="y"> <xsl:value-of select="substring(@date, 1, 4)"/> </xsl:variable>
+    <xsl:variable select="count(preceding-sibling::event[not(@tag = 'blog')])" name="n"/>
 
-    <!-- News items start at position 2 so that we skip the dropdown menu -->
-    <xsl:if test="position() = 2">
+    <xsl:if test="$n = 0">
         <xsl:text disable-output-escaping="yes">
             &lt;table class="news"&gt;
         </xsl:text>
     </xsl:if>
 
-    <xsl:if test="(not($YEAR) and ($year = $y or position() &lt; 12)) or $YEAR=$y">
+    <xsl:if test="(not($YEAR) and ($year = $y or $n &lt; 10)) or $YEAR=$y">
         <tr>
         <td class="date">
             <a name="{@date}"/> <xsl:value-of select="@date"/>
@@ -93,7 +96,7 @@
         </tr>
     </xsl:if>
 
-    <xsl:if test="position() = last()">
+    <xsl:if test="not(following-sibling::event[not(@tag = 'blog')])">
         <xsl:text disable-output-escaping="yes">
             &lt;/table&gt;
         </xsl:text>

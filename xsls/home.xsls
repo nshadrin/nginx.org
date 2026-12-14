@@ -5,6 +5,8 @@
 <!--
   -- HTML pieces for home/index.html, which is plain HTML, not XML.
   -- With xml/index.xml: the latest news as <li> items for @NEWS@.
+  -- An event with tag="security" or tag="blog" gets a label.
+  -- An event with url="..." links its first paragraph to that address.
   -- With xml/banner.xml: the banner text for @BANNER@.
   -->
 
@@ -15,7 +17,7 @@ X:output method="html" indent="no" encoding="utf-8";
 X:strip-space elements = "*";
 
 X:param ORIGIN;
-X:param COUNT = "6";
+X:param COUNT = "8";
 
 X:var LINK = "'/index.html'";
 
@@ -29,7 +31,18 @@ X:template = "/news" { !! "event[position() &lt;= $COUNT]"; }
 X:template = "event" {
     <li>
     <time datetime="{@date}"> !{@date} </time>
-    <div> !! "para"; </div>
+    <div>
+    <p>
+    X:if "@tag = 'security'" { <span class="tag">Security</span> }
+    X:if "@tag = 'blog'" { <span class="tag tag-blog">Blog</span> }
+    X:if "@url" {
+        <a href="{@url}"> !! "para[1]/node()"; </a>
+    } else {
+        !! "para[1]/node()";
+    }
+    </p>
+    !! "para[position() &gt; 1]";
+    </div>
     </li>
 }
 
