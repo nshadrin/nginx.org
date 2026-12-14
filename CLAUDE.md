@@ -36,6 +36,7 @@ Deploy (`.github/workflows/build.yml`, shared workflow in `nginxinc/docs-actions
 - Production is a manual workflow run on `main`. It copies that preview. Only listed users can run it.
 - Both live in an S3 bucket. Previews are deleted after 30 days.
 - Previews are served under a `/<sha>/` prefix, so pages should use relative links.
+  In `home/index.html`, links to `https://nginx.org/download/` stay absolute: those files are not in the repo.
 
 Repo rules, from README.md:
 

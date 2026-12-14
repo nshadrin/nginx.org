@@ -13,7 +13,8 @@ This is option 2 below.
 
 - Release data: 23 version strings and 8 news items are typed in by hand.
   A release on 2026-11-23 made the prototype stale once already.
-- Links: 107 links point to `https://nginx.org/...`. Make them relative, so staging previews work.
+- Links: done. 99 of the 107 `https://nginx.org/...` links are now relative, so staging previews work.
+  The 8 links to `/download/` files stay absolute: those files are not in this repo.
 - CSS: put it in `css/`. The `css` make target copies `css/*.css` to `libxslt/css/`.
 - SVG: put it in `img/`. `img/*.svg` is already in the gzip list.
 - JS: there is no rule for it. Add a folder, a copy rule, and a line in the `do_gzip` list.
@@ -37,7 +38,7 @@ How often things change, from one year of history: news 34 times, versions 18, b
 
 1. Done: the page is in the build tree as `home/index.html`, `css/home.css`, `js/home.js`, `img/hexagons.svg`.
    Its own asset paths are relative to the site root.
-2. Change asset paths and the 107 nginx.org links to relative ones.
+2. Done: asset paths and 99 nginx.org links are relative. The 8 `/download/` links stay absolute.
 3. Put markers in the HTML where data goes: `@MAINLINE@`, `@STABLE@`, `@NEWS@`, `@BANNER@`.
 4. In `GNUmakefile`, replace the `$(OUT)/index.html` rule:
    - Versions: `xsltproc xslt/version.xslt xml/versions.xml` prints mainline.
