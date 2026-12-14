@@ -35,7 +35,8 @@ How often things change, from one year of history: news 34 times, versions 18, b
 
 ## Steps for option 2
 
-1. Move the page into the build tree, for example `home/index.html`, `css/home.css`, `js/home.js`, `img/hexagons.svg`.
+1. Done: the page is in the build tree as `home/index.html`, `css/home.css`, `js/home.js`, `img/hexagons.svg`.
+   Its own asset paths are relative to the site root.
 2. Change asset paths and the 107 nginx.org links to relative ones.
 3. Put markers in the HTML where data goes: `@MAINLINE@`, `@STABLE@`, `@NEWS@`, `@BANNER@`.
 4. In `GNUmakefile`, replace the `$(OUT)/index.html` rule:

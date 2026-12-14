@@ -271,7 +271,7 @@ pre {
    and dark colors are all in hexagons.svg. The image lines up with the
    right edge of the page content. */
 .hero {
-  background: url(hexagons.svg) no-repeat top right max(0px, 50vw - 35rem);
+  background: url(../img/hexagons.svg) no-repeat top right max(0px, 50vw - 35rem);
 }
 
 .lede {

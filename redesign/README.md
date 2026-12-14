@@ -1,15 +1,17 @@
 # Homepage redesign prototype
 
-A new nginx.org homepage as static files. Open `index.html` in a browser to see it.
+A new nginx.org homepage as static files. They have moved into the build tree.
 
 It is a prototype. The site build does not use it yet.
 `../CLAUDE.md` describes the page and its rules. `INTEGRATION.md` describes how to add it to the build.
 
 ## Files
 
-- `index.html`, `style.css`, `script.js`: the page.
-- `hexagons.svg`: hero background.
-- Header logo: `../img/logo.png`, the old site logo from repo history.
+- `home/index.html`, `css/home.css`, `js/home.js`: the page.
+- `img/hexagons.svg`: hero background.
+- `img/logo.png`: header logo, the old site logo from repo history.
+
+This folder now holds only these notes.
 
 ## How this was imported
 

@@ -1,11 +1,12 @@
 # nginx.org website: notes for Claude Code
 
-This branch adds a homepage redesign prototype in `redesign/`.
-It is not wired into the build yet. The live site is unchanged.
+This branch adds a homepage redesign. Its files are in the build tree (see below),
+but the build does not use them yet. The live site is unchanged.
 
 ## Start here
 
-- Preview the prototype: open `redesign/index.html` in a browser. There is no build step.
+- Preview the new page: its asset paths are relative to the site root, where the build will put it.
+  Until the build rule exists, copy `home/index.html` to the repo root and open it there.
 - Build the existing site: `make`. Output goes to `libxslt/`. README.md lists the tools.
 - Run the existing site locally: `docker compose up --build --watch`, then open http://localhost:8001/.
 - Next task: wire the prototype into the build. The plan is in `redesign/INTEGRATION.md`.
@@ -44,28 +45,28 @@ Repo rules, from README.md:
 - Commit subject: 67 characters at most, in the style of existing commits. Example: `Improved GNUMakefile explanation.`
 - Review fixes go into the same commit. PRs are rebased and merged.
 
-## The prototype in `redesign/`
+## The new homepage
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole page. Plain HTML, about 730 lines. |
-| `style.css` | All styles, about 710 lines. Sections are marked with comments. |
-| `script.js` | Theme switch, tabs, copy buttons. About 90 lines. |
-| `hexagons.svg` | Faint hexagon background for the hero. Holds its own light and dark colors. |
-| `../img/logo.png` | Header logo. The 2014–2024 site logo (`binary/nginx.png`), restored from repo history (commit `dcf1feb8`). |
-| `INTEGRATION.md` | Options and steps for adding the page to the build. |
-| `README.md` | What this folder is and how it was imported. |
+| `home/index.html` | The whole page. Plain HTML, about 730 lines. |
+| `css/home.css` | All styles, about 710 lines. Sections are marked with comments. |
+| `js/home.js` | Theme switch, tabs, copy buttons. About 90 lines. |
+| `img/hexagons.svg` | Faint hexagon background for the hero. Holds its own light and dark colors. |
+| `img/logo.png` | Header logo. The 2014–2024 site logo (`binary/nginx.png`), restored from repo history (commit `dcf1feb8`). |
+| `redesign/INTEGRATION.md` | Options and steps for adding the page to the build. |
+| `redesign/README.md` | What this folder is and how it was imported. |
 
 Page order: announcement bar, header, hero with install tabs, config examples,
 feature links, download table, news, other projects, footer.
 
 How it works:
 
-- Tabs are radio buttons. `script.js` shows the panel whose `id` equals the radio `value`.
+- Tabs are radio buttons. `js/home.js` shows the panel whose `id` equals the radio `value`.
 - The theme switch is two radio buttons with sun and moon icons. The choice is saved in `localStorage`.
 - Colors are CSS variables that use `light-dark()`. The switch sets `color-scheme` on `:root`.
-- `hexagons.svg` picks its colors with `prefers-color-scheme`. Chromium passes the page theme to it.
-- `script.js` loads in the head without `defer`, so a saved theme applies before the first paint.
+- `img/hexagons.svg` picks its colors with `prefers-color-scheme`. Chromium passes the page theme to it.
+- `js/home.js` loads in the head without `defer`, so a saved theme applies before the first paint.
 - Without JavaScript: all panels show, the theme follows the system, and the copy buttons and theme switch stay hidden.
 
 ## Rules from the site owner
@@ -91,7 +92,7 @@ These came from review of the prototype. Keep them unless told otherwise.
 
 ## Data that goes stale
 
-All of this is typed into `index.html` by hand. Content was last checked on 2026-12-01.
+All of this is typed into `home/index.html` by hand. Content was last checked on 2026-12-01.
 
 - Version numbers: 13 strings for mainline (1.31.10) and 10 for stable (1.30.8).
   They are in the announcement bar, the Source tab, and the download table.
