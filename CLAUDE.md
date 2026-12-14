@@ -1,33 +1,36 @@
 # nginx.org website: notes for Claude Code
 
-This branch adds a homepage redesign. Its files are in the build tree (see below),
-but the build does not use them yet. The live site is unchanged.
+This branch replaces the homepage with a new design.
+The new page is plain HTML. The build fills in release data from the XML files.
+The other pages are unchanged.
 
 ## Start here
 
-- Build the new homepage: `make homepage`. It writes `libxslt/index.html` from `home/index.html`.
-  Preview it with Docker (below). Do not leave a `gzip/` folder behind: the dev image would serve it.
-- Build the existing site: `make`. Output goes to `libxslt/`. README.md lists the tools.
-- Run the existing site locally: `docker compose up --build --watch`, then open http://localhost:8001/.
-- Next task: wire the prototype into the build. The plan is in `redesign/INTEGRATION.md`.
+- Build the site: `make`. Output goes to `libxslt/`. README.md lists the tools.
+- Build only the homepage: `make homepage`. It writes `libxslt/index.html` from `home/index.html`.
+- Run the site locally: `docker compose up --build --watch`, then open http://localhost:8001/.
+  Do not leave a `gzip/` folder behind: the dev image would serve it instead of `libxslt/`.
+- Next task: check a staging preview (see "Open items").
 
-## How the existing site works
+## How the site works
 
 | Path | What it is |
 |---|---|
 | `xml/` | Page content. 378 XML files, mostly docs. English and Russian are built (`LANGS = en ru`). |
-| `xml/versions.xml` | Release list. Drives the download page and release signing. |
+| `xml/versions.xml` | Release list. Drives the download page, release signing, and homepage versions. |
 | `xml/index.xml` | News. Drives `news.html`, the year archives, RSS, and the homepage news (with blog posts). |
-| `xml/banner.xml`, `xml/menu.xml` | Banner text and the side menu, shared by every page. |
+| `xml/banner.xml`, `xml/menu.xml` | Banner text and the side menu. Every page shows the banner, the homepage too. |
 | `xsls/` | Page templates in XSLScript. `body`, `style`, and `menu` hold the shared layout. |
 | `xslt/` | Generated from `xsls/` by `tools/xslscript.pl`. Committed. Do not edit by hand. |
 | `dtd/` | Schemas. The build validates every XML file with `xmllint --valid`. |
+| `home/` | The homepage template, `home/index.html`. |
 | `css/`, `js/`, `img/` | Styles, scripts, images. `css/*.css` and `js/*.js` are copied to `libxslt/`. |
 | `text/`, `binary/` | CHANGES files, license, keys, favicon. Copied as they are. |
 | `GNUmakefile` | The whole build. `xml/<lang>/GNUmakefile` lists the pages of each language. |
 
 Build flow: `xsls` to `xslt` (Perl, needs Parse::RecDescent), then `xsltproc` writes HTML to `libxslt/`.
 `make gzip` makes compressed copies in `gzip/`. `make copy` collects the site for deploy.
+The build also writes `xml/*/docs/dirindex.xml` and `varindex.xml`. They are not in `.gitignore`. Do not commit them.
 
 Deploy (`.github/workflows/build.yml`, shared workflow in `nginxinc/docs-actions`):
 
@@ -54,8 +57,9 @@ Repo rules, from README.md:
 | `js/home.js` | Theme switch, tabs, copy buttons. About 90 lines. |
 | `img/hexagons.svg` | Faint hexagon background for the hero. Holds its own light and dark colors. |
 | `img/logo.png` | Header logo. The 2014–2024 site logo (`binary/nginx.png`), restored from repo history (commit `dcf1feb8`). |
-| `redesign/INTEGRATION.md` | Options and steps for adding the page to the build. |
-| `redesign/README.md` | What this folder is and how it was imported. |
+| `xsls/home.xsls` | Prints the news items and the banner text for the page. |
+
+`img/nginx_logo.svg` and `img/nginx_logo_dark.svg` are a different logo, used by the inner pages. Keep both.
 
 Page order: announcement bar, header, hero with install tabs, config examples,
 feature links, download table, news, other projects, footer.
@@ -68,6 +72,57 @@ How it works:
 - `img/hexagons.svg` picks its colors with `prefers-color-scheme`. Chromium passes the page theme to it.
 - `js/home.js` loads in the head without `defer`, so a saved theme applies before the first paint.
 - Without JavaScript: all panels show, the theme follows the system, and the copy buttons and theme switch stay hidden.
+- The theme switch is on the homepage only. Inner pages follow the system theme.
+
+## How the build fills in the homepage
+
+`home/index.html` holds markers instead of release data.
+The `$(OUT)/index.html` rule in `GNUmakefile` fills them with `sed`.
+
+| Marker | Where | Filled from |
+|---|---|---|
+| `@MAINLINE@` | Source tab, hero line, download table | `xsltproc --stringparam VERSION mainline xslt/version.xslt xml/versions.xml` |
+| `@STABLE@` | Hero line, download table | The same, with `VERSION stable` |
+| `@STABLE_BRANCH@` | Stable CHANGES link, for example `1.30` | `@STABLE@` without its last part |
+| `@BANNER@` | Inside the announcement `<aside>` | `xml/banner.xml` through `xslt/home.xslt` |
+| `@NEWS@` | Inside `<ul class="news">` | The latest 8 events of `xml/index.xml` through `xslt/home.xslt` |
+
+- Write a marker only where data goes. Never in a comment: the build fills every copy.
+- An empty banner removes the whole announcement block.
+- The build stops if a version comes out empty.
+- `xslt/version.xslt` needs `VERSION`. Its default, `development`, matches no tag in `xml/versions.xml`.
+  So `make dev` prints nothing. This was broken before the redesign.
+- The number of news items is `COUNT` in `xsls/home.xsls`.
+
+News items in `xml/index.xml`:
+
+- `<event tag="security">` or `<event tag="blog">` gives a label on the homepage.
+  Tag every release that fixes a vulnerability, njs too.
+- `url="..."` on an event links its first paragraph. Use it for a blog post title.
+- Blog post: an event with `tag="blog"`, `url="<post address>"`, and the post title as its only `<para>`.
+  For two posts in one item, leave out `url` and use `<link url>` in the text.
+- Blog events show on the homepage only. `xsls/news.xsls` and `xsls/rss.xsls` skip them,
+  so news.html, the year archives, and RSS do not change.
+- The prototype's hand-written news items show the intended markup, with `<details>` for CVE lists:
+  `home/index.html` at commit `6be50192`.
+
+## Why the page is built this way
+
+Choices made on 2026-12-01. Upkeep counts come from one year of history:
+news changed 34 times, versions 18, the banner 7, the homepage once.
+
+- Chosen: plain HTML plus a small fill-in step in `GNUmakefile`. No new tools: `make`, `sed`, and `xsltproc` were already needed.
+- Not chosen: a static page edited by hand. Every release would need the same edit in XML and HTML, about 50 extra edits a year, and the page would drift.
+- Not chosen: the page in XML and XSLT like the other pages. Layout changes would need XSLScript, which few people know.
+- Not chosen: a new template engine or site generator (Hugo, Jekyll, Eleventy). It is more than the site needs, and one more tool for CI, Docker, and local dev.
+- Avoid Python in the build. CI has it, but the Docker builds do not.
+
+## Next: inner pages
+
+- Recommended: re-skin. Change the shared layout in `xsls/body.xsls`, `xsls/style.xsls`, and `xsls/menu.xsls`
+  (about 250 lines) and the CSS. Every page gets the new header, footer, and theme. About 1 to 2 weeks. No content changes.
+- Not recommended: converting the content to Markdown. It is months of work. It would lose the directive
+  and variable indexes, `dir.map`, and the "translation is outdated" check.
 
 ## Rules from the site owner
 
@@ -90,20 +145,13 @@ These came from review of the prototype. Keep them unless told otherwise.
 - Other projects: one compact grid. Free and maintained projects only. No intro sentences, no icons.
 - The hexagon background stays very faint and fades to nothing.
 
-## Data filled in by the build
+## Open items
 
-`home/index.html` holds markers instead of release data:
-`@MAINLINE@`, `@STABLE@`, `@STABLE_BRANCH@`, `@BANNER@`, `@NEWS@`.
-The `$(OUT)/index.html` rule in `GNUmakefile` fills them:
-versions from `xml/versions.xml`, news and banner from `xml/index.xml` and `xml/banner.xml`
-through `xsls/home.xsls`. An empty banner removes the announcement block.
-
-- Write a marker only where data goes. Never in a comment: the build fills every copy.
-- News labels: `<event tag="security">` or `<event tag="blog">` in `xml/index.xml`.
-  Tag every release that fixes a vulnerability.
-- Blog post: an event with `tag="blog"`, `url="<post address>"`, and the post title as its only `<para>`.
-  Blog events show on the homepage only: news.html, the year archives, and RSS skip them.
-- The removed hand-written news items show the target markup: `home/index.html` at commit `6be50192`.
+- Check a staging preview: links, CSS, JS, and images under the `/<sha>/` prefix. Not done yet.
+- The changes to `docker-compose.yml` and `tools/entrypoint.sh` were not tested. Docker was not available.
+- Long CVE lists in news are not folded into `<details>` as in the prototype. News items show their full text.
+- The homepage is English only. It is not decided what the Russian site links to.
+- Not known: what serves the S3 bucket in production.
 
 ## Not verified
 
@@ -116,6 +164,7 @@ through `xsls/home.xsls`. An empty banner removes the announcement block.
 
 ## Check before you finish a change
 
+- Run `make`. It must finish without errors.
 - Open the page in light and in dark theme, and use the theme switch both ways.
 - Click every install tab and config tab. Use both kinds of Copy button.
 - Check a 390px wide window. There must be no sideways scroll.
